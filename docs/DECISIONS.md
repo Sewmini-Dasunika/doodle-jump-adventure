@@ -87,3 +87,12 @@ Normal key press bindings remain unchanged to avoid unintentionally activating m
 - Camera moves upward only; score is maximum height in pixels above spawn. Enter restarts the same seeded layout after game over.
 - Placeholder Java2D graphics; no new runtime dependencies.
 - Final gameplay balancing and approval remain pending.
+
+## Milestone 3 candidate decisions
+- G toggles gravity; standard platforms are two-sided relative to gravity, with explicit top-only/bottom-only support. Reversed energy lasts 120 fixed steps; normal recharge 0.25 units/step; reactivation cooldown 30 forward steps. Existing velocity is retained when gravity changes.
+- R consumes one energy unit and one history frame per step. History/energy capacity 180 steps, normal recharge 0.25/step when R is released. Rewind restores player kinematics, gravity (unless depleted), and camera; never refunds resources or peak score, cancels clone, freezes cooldowns and discards future history. Static generated platforms and generator frontier stay intact; prune below oldest retained camera. Exhaustion requires release before reuse. Game over is recoverable while history/energy remain.
+- C copies up to 180 recent player snapshots, requires 15 frames, one active ghost, 300 forward-step cooldown. Non-physical ghost may activate only designated trigger; optional spawn gate demonstration does not block the baseline generated route.
+- Ability timings are prototype tuning choices, subject to playtesting; no new dependencies. Future world state/collectibles/hazards and full puzzle design require separate integration decisions.
+
+## Milestone 3 verification
+Developer confirmed the special ability candidate passed automated and manual checks; retain player-only rewind and non-refundable resources as the baseline.

@@ -15,6 +15,7 @@ public final class InputState {
     private boolean restartKeyDown, restartRequested;
     private boolean pauseKeyDown;
     private boolean pauseRequested;
+    private boolean gravityDown, gravityRequested, rewindHeld, cloneDown, cloneRequested;
 
     public void setAPressed(boolean pressed) {
         this.aPressed = pressed;
@@ -94,7 +95,22 @@ public final class InputState {
     }
     public boolean consumeRestartRequest(){boolean requested=restartRequested;restartRequested=false;return requested;}
 
+    public void setGravityKeyDown(boolean down) {
+        if (down && !gravityDown) gravityRequested = true;
+        gravityDown = down;
+    }
+    public boolean consumeGravityRequest() { boolean r = gravityRequested; gravityRequested = false; return r; }
+    public void setRewindHeld(boolean held) { rewindHeld = held; }
+    public boolean isRewindHeld() { return rewindHeld; }
+    public void setCloneKeyDown(boolean down) {
+        if (down && !cloneDown) cloneRequested = true;
+        cloneDown = down;
+    }
+    public boolean consumeCloneRequest() { boolean r = cloneRequested; cloneRequested = false; return r; }
+    public void clearAbilityRequests() { gravityRequested = false; cloneRequested = false; }
+
     public void clearHeldInputs() {
+        gravityDown = gravityRequested = rewindHeld = cloneDown = cloneRequested = false;
         restartKeyDown=false; restartRequested=false;
         aPressed = false;
         leftArrowPressed = false;

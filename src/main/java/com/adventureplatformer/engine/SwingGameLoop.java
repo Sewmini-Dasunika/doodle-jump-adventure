@@ -67,6 +67,14 @@ public final class SwingGameLoop {
             game.restart(); state.restart(); inputState.clearHeldInputs();
             fixedStepLoop.resetAccumulator(); lastNanos=nowNanos; panel.repaint(); return;
         }
+        if (!inputState.isRewindHeld()) game.abilities().releaseRewind();
+        // A held rewind can rescue the most recent falling state even after game over.
+        if (game.gameOver() && inputState.isRewindHeld() && game.abilities().canRewind()) {
+            game.step(0, GameConfig.FIXED_DT_SECONDS, false, true, false);
+            if (!game.gameOver()) state.recoverFromGameOver();
+            inputState.clearAbilityRequests(); inputState.consumePauseRequest();
+            fixedStepLoop.resetAccumulator(); lastNanos = nowNanos; panel.repaint(); return;
+        }
         boolean wasPaused = state.getMode() != GameModeState.RUNNING;
 
         if (inputState.consumePauseRequest()) {
@@ -76,6 +84,7 @@ public final class SwingGameLoop {
         boolean isPaused = state.getMode() != GameModeState.RUNNING;
         if (isPaused || wasPaused) {
             // Do not advance during pause or carry paused wall-clock time across resume.
+            inputState.clearAbilityRequests();
             fixedStepLoop.resetAccumulator();
             lastNanos = nowNanos;
         } else {
@@ -84,7 +93,9 @@ public final class SwingGameLoop {
             fixedStepLoop.stepFrame(frameDeltaSeconds, false, dt -> {
                 if(state.getMode()!=GameModeState.RUNNING)return;
                 int direction=(inputState.isRightHeld()?1:0)-(inputState.isLeftHeld()?1:0);
-                game.step(direction,dt);state.advanceTick(dt);
+                game.step(direction, dt, inputState.consumeGravityRequest(),
+                        inputState.isRewindHeld(), inputState.consumeCloneRequest());
+                state.advanceTick(dt);
                 if(game.gameOver())state.endGame();
             });
         }

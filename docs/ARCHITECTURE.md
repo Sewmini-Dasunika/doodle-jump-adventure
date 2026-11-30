@@ -48,3 +48,6 @@ State for modes, Strategy for variable behavior, Factory for platform creation i
 
 ## Classic Mode
 `ClassicGame` owns Player, Platform list, Camera, PlatformGenerator, and score. `PhysicsEngine` applies movement and gravity and delegates swept landing detection to `CollisionManager`. `SwingGameLoop` advances the game on fixed simulation steps and coordinates lifecycle; `GamePanel` reads the world and renders it without mutation. The world model does not depend on Swing.
+
+## Special abilities candidate
+AbilitySystem owns energy, cooldowns, gravity and bounded PlayerHistory; PlayerSnapshot is immutable, ShadowClone replays a copied chronological sequence. ClassicGame coordinates ability requests, camera restore, retention of static platforms and CloneSwitch gate collision. PhysicsEngine and CollisionManager support both gravity directions and platform face types. SwingGameLoop samples requests at fixed steps, handles game-over rewind and pauses timers. GamePanel remains read-only and renders ability meters, ghost, trigger and gate. No new runtime dependencies.

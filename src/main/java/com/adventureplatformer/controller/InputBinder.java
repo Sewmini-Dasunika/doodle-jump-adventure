@@ -74,6 +74,12 @@ public final class InputBinder {
                 false, inputState::setPauseKeyDown);
         bindKey(inputMap, actionMap, "game.restart.pressed", "pressed ENTER", true, inputState::setRestartKeyDown);
         bindKey(inputMap, actionMap, "game.restart.released", "released ENTER", false, inputState::setRestartKeyDown);
+        bindKey(inputMap, actionMap, "ability.gravity.pressed", "pressed G", true, inputState::setGravityKeyDown);
+        bindKey(inputMap, actionMap, "ability.gravity.released", "released G", false, inputState::setGravityKeyDown);
+        bindKey(inputMap, actionMap, "ability.rewind.pressed", "pressed R", true, inputState::setRewindHeld);
+        bindKey(inputMap, actionMap, "ability.rewind.released", "released R", false, inputState::setRewindHeld);
+        bindKey(inputMap, actionMap, "ability.clone.pressed", "pressed C", true, inputState::setCloneKeyDown);
+        bindKey(inputMap, actionMap, "ability.clone.released", "released C", false, inputState::setCloneKeyDown);
     }
 
     private static void bindKey(

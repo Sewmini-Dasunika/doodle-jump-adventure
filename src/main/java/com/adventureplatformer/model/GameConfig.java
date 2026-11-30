@@ -6,7 +6,7 @@ package com.adventureplatformer.model;
  */
 public final class GameConfig {
 
-    public static final String WINDOW_TITLE = "Doodle Jump - Adventure Platformer (Classic Mode)";
+    public static final String WINDOW_TITLE = "Doodle Jump - Adventure Platformer (Abilities Prototype)";
 
     public static final int VIEWPORT_WIDTH = 480;
     public static final int VIEWPORT_HEIGHT = 750;
