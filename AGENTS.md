@@ -26,3 +26,9 @@ Current batch: Milestone 6 candidate supplied; verify Java 25 build, dashboard, 
 
 ## Milestone 6 sign-off
 Developer confirmed all 64 JUnit tests and manual database/analytics checks passed, including live MySQL synchronization, duplicate prevention and persistence. Local Git finalization remains to be performed. Milestone 7 custom level editor authorized.
+
+Current batch: Milestone 7 custom level editor candidate supplied. Verify Java 25 Maven, editor interaction, save/load, custom gameplay and regression checks before sign-off. Do not automatically commit, merge or push.
+
+
+## Milestone 7 sign-off
+Developer confirmed all 75 automated tests and manual Custom Level Editor/JSON checks passed. Git finalization is to be performed locally. Milestone 8 presentation and release candidate authorized.

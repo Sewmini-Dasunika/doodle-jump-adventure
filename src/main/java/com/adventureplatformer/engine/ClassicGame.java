@@ -2,6 +2,7 @@ package com.adventureplatformer.engine;
 
 import com.adventureplatformer.model.*;
 import com.adventureplatformer.analytics.*;
+import com.adventureplatformer.custom.CustomLevel;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,6 +12,9 @@ public final class ClassicGame {
     private final Camera camera = new Camera();
     private final AbilitySystem abilities = new AbilitySystem();
     private final long seed;
+    private CustomLevel custom;
+    public CustomLevel customLevel(){return custom;}
+    public void startCustom(CustomLevel level){level.requireValid();finishAttempt();custom=level;world=level.theme();difficulty.reset();restart();}
     private World world = World.CLASSIC;
     private EnvironmentSystem environment;
     private final List<DynamicPlatform> dynamic = new ArrayList<>();
@@ -36,7 +40,7 @@ public final class ClassicGame {
     private java.util.function.Consumer<Session> sessionSink = s -> {};
     public void setSessionSink(java.util.function.Consumer<Session> sink){sessionSink=java.util.Objects.requireNonNull(sink);}
     public void finishAttempt(){
-        if(attempt!=null){sessionSink.accept(attempt.finish(world,completed?"COMPLETE":gameOver?"FAILED":"ABANDONED",score,collected));attempt=null;}
+        if(attempt!=null){if(custom==null)sessionSink.accept(attempt.finish(world,completed?"COMPLETE":gameOver?"FAILED":"ABANDONED",score,collected));attempt=null;}
     }
     private void struggle(){var old=difficulty.level();difficulty.struggle();if(attempt!=null&&old!=difficulty.level())attempt.difficultyChanged();}
     private void success(){var old=difficulty.level();difficulty.success();if(attempt!=null&&old!=difficulty.level())attempt.difficultyChanged();}
@@ -47,6 +51,7 @@ public final class ClassicGame {
     }
     public void restart() {
         finishAttempt();
+        if(custom!=null){restartCustom();return;}
         generator = new PlatformGenerator(seed,world);
         environment = new EnvironmentSystem(world); dynamic.clear(); generated=0; menu=false;
         gems.clear();collected=0;completed=false;rewindEpisode=false;
@@ -63,6 +68,22 @@ public final class ClassicGame {
         cloneSwitch = new CloneSwitch(highest.x() + 15, highest.y() - 65, 60, 55);
         gatedPlatform = new Platform(35, highest.y() - 105, 90, 14, Platform.Surface.TOP_ONLY);
         fill();
+    }
+    private void restartCustom(){
+        menu=false;completed=false;gameOver=false;rewindEpisode=false;collected=0;score=0;generated=0;
+        abilities.reset();platforms.clear();dynamic.clear();gems.clear();camera.reset();difficulty.reset();
+        environment=new EnvironmentSystem(World.CLASSIC); // custom theme is visual only
+        for(var item:custom.items())switch(item.kind()){
+            case STATIC -> platforms.add(item.asPlatform());
+            case MOVING -> dynamic.add(new DynamicPlatform(item.asPlatform(),DynamicPlatform.Kind.MOVING,0));
+            case FADING -> dynamic.add(new DynamicPlatform(item.asPlatform(),DynamicPlatform.Kind.DISAPPEARING,0));
+            case GEM -> gems.add(new Gem(item.x(),item.y()));
+            default -> {}
+        }
+        var spawn=custom.marker(CustomLevel.Kind.SPAWN);
+        player=new Player(spawn.x()-GameConfig.PLAYER_WIDTH/2.0,spawn.y()-GameConfig.PLAYER_HEIGHT);
+        player.setVelocity(0,GameConfig.BOUNCE_VELOCITY);startY=player.y();bestLandingY=spawn.y();
+        camera.restore(spawn.y()-650);highest=null;cloneSwitch=null;gatedPlatform=null;
     }
     private void fill() {
         while (highest.y() > camera.top() - 120) {
@@ -107,7 +128,8 @@ public final class ClassicGame {
         // A newly summoned ghost begins at frame zero; subsequent steps advance once.
         if (!summoned) abilities.advanceClone();
         environment.advance(dt);
-        Platform hit=PhysicsEngine.stepWithContact(player,direction,dt,platformsForCollision(),abilities.gravity(),environment.wind());
+        GravityDirection stepGravity=abilities.gravity();
+        Platform hit=PhysicsEngine.stepWithContact(player,direction,dt,platformsForCollision(),stepGravity,environment.wind());
         if(hit!=null)attempt.landing();
         if(hit!=null)for(DynamicPlatform d:dynamic){if(hit.equals(d.at(environment.time())))d.contact(environment.time());}
         if(hit!=null && abilities.gravity()==GravityDirection.DOWN && hit.y()<bestLandingY-1 && platforms.contains(hit)){
@@ -116,8 +138,12 @@ public final class ClassicGame {
         abilities.finishForward();
         camera.follow(player.y());
         score = Math.max(score, (int)Math.max(0, startY - player.y()));
-        if (environment.hits(player,camera) || camera.screenY(player.y()) > GameConfig.VIEWPORT_HEIGHT) { gameOver = true; attempt.fall(); struggle(); return; }
+        if (environment.hits(player,camera) || (custom!=null && custom.hitsHazard(player)) || camera.screenY(player.y()) > GameConfig.VIEWPORT_HEIGHT) { gameOver = true; attempt.fall(); struggle(); return; }
         int before=gems.size();gems.removeIf(g -> g.overlaps(player));collected+=before-gems.size();
+        if(custom!=null){
+            if(hit!=null && hit.equals(custom.markerPlatform(CustomLevel.Kind.GOAL)) && stepGravity==GravityDirection.DOWN){completed=true;finishAttempt();}
+            return; // finite user layout, no generation or pruning
+        }
         if(mission().achieved(score,collected)){
             completed=true;if(progress.complete(world))saveProgress.accept(progress.completed());finishAttempt();return;
         }
@@ -134,7 +160,7 @@ public final class ClassicGame {
         if(cloneSwitchActive())active.add(gatedPlatform);
         return active;
     }
-    public void selectWorld(World selected){finishAttempt();if(world!=selected)difficulty.reset();world=java.util.Objects.requireNonNull(selected);restart();}
+    public void selectWorld(World selected){finishAttempt();if(custom!=null||world!=selected)difficulty.reset();custom=null;world=java.util.Objects.requireNonNull(selected);restart();}
     public boolean trySelectWorld(World selected){if(!progress.unlocked(selected))return false;selectWorld(selected);return true;}
     public Mission mission(){return Mission.forWorld(world);}
     public CampaignProgress progress(){return progress;}
@@ -155,5 +181,5 @@ public final class ClassicGame {
     public AbilitySystem abilities() { return abilities; }
     public CloneSwitch cloneSwitch() { return cloneSwitch; }
     public Platform gatedPlatform() { return gatedPlatform; }
-    public boolean cloneSwitchActive() { return cloneSwitch.overlaps(abilities.ghost()); }
+    public boolean cloneSwitchActive() { return cloneSwitch!=null && cloneSwitch.overlaps(abilities.ghost()); }
 }

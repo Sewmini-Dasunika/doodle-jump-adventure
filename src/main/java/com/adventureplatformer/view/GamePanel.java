@@ -60,6 +60,12 @@ public final class GamePanel extends JPanel {
                 if(env.rockWarning()){g.setColor(new Color(255,160,80,90));g.fillRect(rx,0,22,h);}
                 else {g.setColor(new Color(240,135,80));g.fillOval(rx,ry,22,22);}
             }
+            if(game.customLevel()!=null){
+                for(var item:game.customLevel().items()){
+                    if(item.kind()==com.adventureplatformer.custom.CustomLevel.Kind.HAZARD){g.setColor(new Color(240,90,70));g.fillRect(item.x(),screen(item.y()),item.width(),24);g.setColor(Color.WHITE);g.drawString("HAZARD",item.x(),screen(item.y())-4);}
+                    if(item.kind()==com.adventureplatformer.custom.CustomLevel.Kind.GOAL){g.setColor(GOLD);g.drawLine(item.x(),screen(item.y()),item.x(),screen(item.y())-36);g.fillPolygon(new int[]{item.x(),item.x()+25,item.x()},new int[]{screen(item.y())-36,screen(item.y())-27,screen(item.y())-18},3);}
+                }
+            } else {
             CloneSwitch trigger = game.cloneSwitch();
             int tx = (int)trigger.x(), ty = screen(trigger.y());
             g.setColor(game.cloneSwitchActive() ? new Color(192,132,252,100) : new Color(192,132,252,35));
@@ -72,6 +78,7 @@ public final class GamePanel extends JPanel {
             if (game.cloneSwitchActive()) g.fillRoundRect(gx,gy,gate.width(),gate.height(),8,8);
             else g.drawRoundRect(gx,gy,gate.width(),gate.height(),8,8);
             g.drawString(game.cloneSwitchActive()?"UNLOCKED":"LOCKED",gx,gy-5);
+            }
             if (a.rewinding()) {
                 for (PlayerSnapshot snapshot : a.trail()) {
                     g.setColor(new Color(96,165,250,40));
@@ -84,8 +91,8 @@ public final class GamePanel extends JPanel {
             drawPlayer(g,(int)Math.round(p.x()),screen(p.y()),a.rewinding()?BLUE:GOLD,inverted);
             if(env.storm()) {g.setColor(new Color(12,14,34,100));g.fillRect(0,0,w,h);}
             // Compact HUD retains visibility of the playfield.
-            g.setColor(new Color(12,20,35,235));g.fillRoundRect(12,12,w-24,game.world()==World.CLASSIC?108:135,14,14);
-            g.setFont(LABEL);g.setColor(Color.WHITE);g.drawString(game.world().title().toUpperCase(java.util.Locale.ROOT)+" / "+game.score(),25,35);
+            g.setColor(new Color(12,20,35,235));g.fillRoundRect(12,12,w-24,game.customLevel()!=null?135:game.world()==World.CLASSIC?108:135,14,14);
+            g.setFont(LABEL);g.setColor(Color.WHITE);g.drawString((game.customLevel()!=null?"CUSTOM":game.world().title().toUpperCase(java.util.Locale.ROOT))+" / "+game.score(),25,35);
             g.setFont(SMALL);g.drawString("A/D: move   Esc: pause   M: worlds",25,55);
             int col=(w-56)/3;
             meter(g,25,67,col-8,"G: "+(inverted?"UP":"DOWN"),a.gravityFraction(),PURPLE);
@@ -94,10 +101,11 @@ public final class GamePanel extends JPanel {
             meter(g,25+2*col,67,col-8,clone,a.cloneRemainingTicks()>0?a.cloneRemainingTicks()/(double)AbilitySystem.HISTORY_TICKS:
                     1-a.cloneCooldownTicks()/(double)AbilitySystem.CLONE_COOLDOWN_TICKS,PURPLE);
             g.setColor(Color.WHITE);g.drawString(a.rewinding()?"REWINDING — release R to resume":(env.storm()?"STORM — reduced visibility":game.world()==World.LAVA?"Lava rising after 5s — keep climbing":String.format(java.util.Locale.ROOT,"Wind: %+.0f px/s | Hold R to rewind",env.wind())),25,110);
-            if(game.world()!=World.CLASSIC){g.setColor(GOLD);g.drawString("Goal: "+game.mission().score()+" | Gems: "+game.collected()+"/"+game.mission().gems()+" | "+game.difficulty(),25,133);}
+            if(game.customLevel()!=null){g.setColor(GOLD);g.drawString("Land on the goal flag | Gems: "+game.collected(),25,133);}
+            else if(game.world()!=World.CLASSIC){g.setColor(GOLD);g.drawString("Goal: "+game.mission().score()+" | Gems: "+game.collected()+"/"+game.mission().gems()+" | "+game.difficulty(),25,133);}
             if(game.completed()){
                 g.setColor(new Color(0,0,0,190));g.fillRect(0,0,w,h);g.setColor(GOLD);g.setFont(TITLE);
-                center(g,game.progress().finished()?"ADVENTURE COMPLETE":"WORLD COMPLETE",h/2-25,w);
+                center(g,game.customLevel()!=null?"CUSTOM LEVEL COMPLETE":game.progress().finished()?"ADVENTURE COMPLETE":"WORLD COMPLETE",h/2-25,w);
                 g.setColor(Color.WHITE);g.setFont(LABEL);center(g,"Score: "+game.score()+"   Gems: "+game.collected(),h/2+10,w);
                 g.setFont(SMALL);center(g,"Press M to return to the world menu",h/2+45,w);
             } else if (state.getMode()==GameModeState.PAUSED || game.gameOver()) {
@@ -128,7 +136,7 @@ public final class GamePanel extends JPanel {
             g.setColor(Color.WHITE);g.setFont(LABEL);g.drawString(i+"  "+worlds[i].title()+(game.progress().unlocked(worlds[i])?"":"  [LOCKED]"),42,y+32);
             g.setFont(SMALL);g.drawString(i==0?notes[i]:"Goal: "+Mission.forWorld(worlds[i]).score()+" | Gems: "+Mission.forWorld(worlds[i]).gems()+(i<=game.progress().completed()?" | Complete":""),42,y+57);
         }
-        g.setColor(Color.WHITE);g.setFont(SMALL);center(g,"0–4: start | M: menu | T: analytics",h-40,w);
+        g.setColor(Color.WHITE);g.setFont(SMALL);center(g,"E: Custom Level Editor / Play custom levels",h-65,w);center(g,"0–4: start | M: menu | T: analytics",h-40,w);
     }
     private void drawPlatform(Graphics2D g, Platform p, boolean inverted) {
         int x=(int)Math.round(p.x()),y=screen(p.y());

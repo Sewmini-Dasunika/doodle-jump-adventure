@@ -62,3 +62,10 @@ Press **T** on the world menu to view recorded attempts, performance totals and 
 
 ## Milestone 6 sign-off
 Developer confirmed all 64 JUnit tests and manual database/analytics checks passed, including live MySQL synchronization, duplicate prevention and persistence. Local Git finalization remains to be performed. Milestone 7 custom level editor authorized.
+
+## Custom Level Editor (Milestone 7 candidate)
+Press **E** from the world menu to create, edit, validate, save/load and play-test finite custom levels. See [editor guide](docs/CUSTOM_LEVEL_EDITOR.md) and [example level](levels/example-adventure.json). Custom playtests do not affect campaign progression or official analytics. Expected suite: 75 tests.
+
+
+## Milestone 7 sign-off
+Developer confirmed all 75 automated tests and manual Custom Level Editor/JSON checks passed. Git finalization is to be performed locally. Milestone 8 presentation and release candidate authorized.
