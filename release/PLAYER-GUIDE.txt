@@ -1,0 +1,7 @@
+DOODLE JUMP ADVENTURE — Academic release v1.0.0
+Requires Java 25 or later. Run Launch-Game.cmd or java -jar Doodle-Jump-Adventure.jar.
+0–4 or click: select world. A/D or arrows: move. G: gravity. Hold R: rewind. C: clone. Esc: pause. Enter: restart. M: menu. E: editor. T: analytics. F2: mute/unmute.
+Campaign and analytics are saved in the user's .doodle-jump-adventure directory. MySQL is optional; follow database/setup.md. No credentials are bundled.
+Original programmatically drawn graphics and synthesized audio. Working game title is for academic development; verify naming rights before public distribution.
+
+Font credits: Lilita One and Nunito Sans (SIL Open Font License); notices included in the built JAR.

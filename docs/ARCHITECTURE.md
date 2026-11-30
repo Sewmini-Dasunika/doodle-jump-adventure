@@ -43,7 +43,7 @@ flowchart TD
 State for modes, Strategy for variable behavior, Factory for platform creation if useful, DAO for persistence. Do not apply patterns without a clear need. Prefer simple composition.
 
 ## Maven structure
-`src/main/java`, `src/main/resources`, `src/test/java`, `pom.xml`. Coordinates: `com.adventureplatformer:doodle-jump-adventure:0.1.0-SNAPSHOT` (`jar` packaging, UTF-8, Java 25 compiler target, JUnit 5 test dependency only initially). Database and JSON dependencies are deferred until their respective milestones.
+`src/main/java`, `src/main/resources`, `src/test/java`, `pom.xml`. Coordinates: `com.adventureplatformer:doodle-jump-adventure:1.0.0` (`jar` packaging, UTF-8, Java 25 compiler target, JUnit 5 test dependency and MySQL Connector/J runtime dependency). Custom JSON is handled by the built-in codec.
 
 
 ## Classic Mode

@@ -32,3 +32,9 @@ Current batch: Milestone 7 custom level editor candidate supplied. Verify Java 2
 
 ## Milestone 7 sign-off
 Developer confirmed all 75 automated tests and manual Custom Level Editor/JSON checks passed. Git finalization is to be performed locally. Milestone 8 presentation and release candidate authorized.
+
+## Milestone 8 — Release candidate
+Original Java2D themed scenery, mascot motion/blink, textured platforms, animated gems, background particles, clickable menu, dark Swing theme, and original synthesized WAV music/effects. F2 toggles audio; music pauses outside active gameplay. Existing physics, persistence and JSON logic retained. Three presentation tests added (78 expected total). Java 21 compilation and headless menu/five-world/custom rendering and all eight WAV decodes passed. Java 25 Maven, real sound playback, native dialog layout and full interactive regression remain pending. No Git operations performed. Public title rights must be checked before distribution.
+
+## Milestone 8 — v1.0.0 sign-off
+Developer confirmed all final release checks passed, including 78 automated tests and manual gameplay, audio, arcade UI, MySQL, custom levels and standalone packaging. The final design uses Lilita One and Nunito Sans, themed ability chips and Echo Pad/sealed platform artwork. Version 1.0.0 is prepared; repeat the build and portable package checks before committing, merging, tagging and publishing. Git operations remain local to the developer.
