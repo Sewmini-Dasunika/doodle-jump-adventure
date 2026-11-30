@@ -22,3 +22,7 @@ Milestone 3 manual checks: G toggle/energy/underside bounce, R exact rewind and 
 
 ## Milestone 4 candidate checks
 Run `mvn clean package` (47 expected tests). Select all five modes using 0–4, verify M returns to the menu and new selection resets state. Verify moving/fading platforms, wind, lava after five seconds, rock warnings and collisions, cosmic storm visibility, ability behavior in each world, pause and rewind clock policy, game over and restart. Test sustained climbing and report unreachable or unfair hazard combinations. Local path validation is not proof of hazard-free gameplay.
+
+
+## Milestone 5 regression verification
+Run Java 25 `mvn clean package` (expected 56 tests). CampaignTest covers unlock order, score/gem conjunction, save round trip and corruption, bounded difficulty, route feasibility, locked menu selection, no duplicate gems during rewind, mission completion/freeze. Manually complete Sky, verify Forest unlocks, relaunch and verify persistence; repeat all four worlds. Verify Classic remains endless, pause/restart, all abilities, difficulty changes and no existing platform geometry changes. Check terminal for save errors.

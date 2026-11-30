@@ -54,3 +54,7 @@ AbilitySystem owns energy, cooldowns, gravity and bounded PlayerHistory; PlayerS
 
 ## World systems (Milestone 4 candidate)
 `World` defines immutable tuning. `PlatformGenerator` uses `Reachability` for a static safe route. `DynamicPlatform` owns optional moving/fading surfaces; `EnvironmentSystem` owns forward time, wind and hazards. `ClassicGame` coordinates these with abilities. `InputState`/`InputBinder` carry menu requests; `SwingGameLoop` processes them on the EDT and freezes simulation in menus. `GamePanel` reads world state to render themes and hazards. No persistence yet.
+
+
+## Milestone 5 additions
+ClassicGame coordinates Mission, Gem, CampaignProgress and DifficultyManager. PlatformGenerator accepts a difficulty tier while retaining Reachability checks. ProgressStore handles versioned local file persistence outside the EDT; Main owns the single save worker. GamePanel reads mission and lock state and renders completion without mutations. UI world selection uses trySelectWorld; selectWorld remains an unrestricted setup method for engine tests.

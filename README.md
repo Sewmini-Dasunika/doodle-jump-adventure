@@ -51,3 +51,7 @@ Start with 0 Classic, 1 Sky Kingdom, 2 Enchanted Forest, 3 Lava Realm or 4 Cosmi
 
 ## Milestone 4 sign-off
 Developer confirmed all 47 automated tests and manual world checks passed. Local Git finalization pending. Milestone 5 authorized.
+
+
+## Adventure campaign (Milestone 5 candidate)
+Classic remains endless. On a fresh save, only Classic and Sky Kingdom are selectable. Press 1–4 to choose an unlocked world; M returns to the menu, including after victory. Collect gold diamonds and reach the score target shown on the HUD to complete a stage. Completion unlocks the next world; completing Cosmic finishes the campaign. Gems are consumed permanently within the current run, including during rewind. Restarting a run resets gems and score. A single local save at `%USERPROFILE%\.doodle-jump-adventure\campaign.txt` remembers unlocked worlds; no database is used yet. Save failures are logged to the terminal. Do not run multiple game instances against the same save. Difficulty affects future adventure platform width and spacing, not existing geometry; it is not persisted. Classic retains normal generation. Run `mvn clean package` with Java 25. Expected suite: 56 tests. Earlier prototype descriptions above are historical.

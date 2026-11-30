@@ -121,3 +121,12 @@ Developer confirmed all 38 JUnit tests and all manual ability checks passed. Git
 
 ## Milestone 4 sign-off
 Developer confirmed all 47 automated tests and manual world checks passed. Local Git finalization pending. Milestone 5 authorized.
+
+
+## Milestone 5 — Campaign and adaptive difficulty candidate
+- Implemented score + gem missions, sequential unlocking, completion screen, local progress store and bounded performance-driven difficulty.
+- Added nine CampaignTest methods; expected total 56 JUnit tests. Existing tests retained. Java 21 source compilation and standalone smoke checks passed (150,000 route transitions, difficulty bounds, ordered unlocking, gem rewind, synthetic mission completion/freeze, save round trip/corruption rejection, menu and completion rendering). Full Java 25 Maven/JUnit and interactive testing pending. No Git operations performed on developer repository.
+- Next after verification: MySQL persistence and performance analytics.
+
+## Milestone 5 sign-off
+Developer confirmed all 56 JUnit tests and manual campaign/adaptive difficulty checks passed. Local Git finalization pending. Milestone 6 authorized.

@@ -4,6 +4,10 @@ import com.adventureplatformer.controller.InputBinder;
 import com.adventureplatformer.controller.InputState;
 import com.adventureplatformer.engine.SwingGameLoop;
 import com.adventureplatformer.engine.ClassicGame;
+import com.adventureplatformer.engine.CampaignProgress;
+import com.adventureplatformer.engine.ProgressStore;
+import java.nio.file.Path;
+import java.util.concurrent.Executors;
 import com.adventureplatformer.model.GameConfig;
 import com.adventureplatformer.model.SimulationState;
 import com.adventureplatformer.view.GamePanel;
@@ -25,13 +29,20 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(Main::createAndShowUi);
+        ProgressStore store=new ProgressStore(Path.of(System.getProperty("user.home"),".doodle-jump-adventure","campaign.txt"));
+        int completed=0;
+        try{completed=store.load();}catch(java.io.IOException e){System.err.println("Campaign load failed: "+e.getMessage());}
+        CampaignProgress progress=new CampaignProgress(completed);
+        var writer=Executors.newSingleThreadExecutor();
+        SwingUtilities.invokeLater(() -> createAndShowUi(progress,n -> writer.execute(() -> {
+            try{store.save(n);}catch(java.io.IOException e){System.err.println("Campaign save failed: "+e.getMessage());}
+        }),writer::shutdown));
     }
 
-    private static void createAndShowUi() {
+    private static void createAndShowUi(CampaignProgress progress,java.util.function.IntConsumer save,Runnable closeWriter) {
         SimulationState simulationState = new SimulationState();
         InputState inputState = new InputState();
-        ClassicGame game = new ClassicGame(System.nanoTime());
+        ClassicGame game = new ClassicGame(System.nanoTime(),progress,save);
         game.openMenu();
         GamePanel gamePanel = new GamePanel(simulationState, game);
         InputBinder.bind(gamePanel, inputState);
@@ -68,6 +79,7 @@ public final class Main {
             @Override
             public void windowClosed(WindowEvent e) {
                 gameLoop.stop();
+                closeWriter.run();
             }
         });
 

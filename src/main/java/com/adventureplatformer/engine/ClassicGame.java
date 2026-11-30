@@ -23,15 +23,27 @@ public final class ClassicGame {
     private double startY;
     private int score;
     private boolean gameOver;
+    private final CampaignProgress progress;
+    private final java.util.function.IntConsumer saveProgress;
+    private final DifficultyManager difficulty = new DifficultyManager();
+    private final List<Gem> gems = new ArrayList<>();
+    private double bestLandingY;
+    private int collected;
+    private boolean completed;
+    private boolean rewindEpisode;
 
-    public ClassicGame(long seed) { this.seed = seed; restart(); }
+    public ClassicGame(long seed) { this(seed,new CampaignProgress(0),n -> {}); }
+    public ClassicGame(long seed,CampaignProgress progress,java.util.function.IntConsumer saveProgress) {
+        this.seed=seed;this.progress=progress;this.saveProgress=saveProgress;restart();
+    }
     public void restart() {
         generator = new PlatformGenerator(seed,world);
         environment = new EnvironmentSystem(world); dynamic.clear(); generated=0; menu=false;
+        gems.clear();collected=0;completed=false;rewindEpisode=false;
         camera.reset(); abilities.reset(); platforms.clear(); score = 0; gameOver = false;
         highest = new Platform((GameConfig.VIEWPORT_WIDTH - GameConfig.PLATFORM_WIDTH) / 2.0,
                 GameConfig.VIEWPORT_HEIGHT - 55);
-        platforms.add(highest);
+        platforms.add(highest);bestLandingY=highest.y();
         player = new Player(highest.x() + (highest.width() - GameConfig.PLAYER_WIDTH) / 2.0,
                 highest.y() - GameConfig.PLAYER_HEIGHT);
         player.setVelocity(0, GameConfig.BOUNCE_VELOCITY);
@@ -44,8 +56,9 @@ public final class ClassicGame {
     }
     private void fill() {
         while (highest.y() > camera.top() - 120) {
-            highest = generator.next(highest); platforms.add(highest);
+            highest = generator.next(highest,world==World.CLASSIC?DifficultyManager.Level.NORMAL:difficulty.level()); platforms.add(highest);
             generated++;
+            if(world!=World.CLASSIC && generated%2==0)gems.add(new Gem(highest.x()+highest.width()/2.0-7,highest.y()-30));
             if(world!=World.CLASSIC && generated%3==0){
                 double x=highest.x()<195?350:25;
                 DynamicPlatform.Kind kind=(world==World.FOREST || (world==World.COSMIC && generated%2==0))?DynamicPlatform.Kind.DISAPPEARING:DynamicPlatform.Kind.MOVING;
@@ -56,12 +69,13 @@ public final class ClassicGame {
     public void step(int direction, double dt) { step(direction, dt, false, false, false); }
     /** Controls sampled once per simulation step. Rewind takes precedence over other abilities. */
     public void step(int direction, double dt, boolean gravityRequest, boolean rewindHeld, boolean cloneRequest) {
-        if (menu) return;
+        if (menu || completed) return;
         if (!Double.isFinite(dt) || dt <= 0) throw new IllegalArgumentException("Invalid timestep");
-        if (!rewindHeld) abilities.releaseRewind();
+        if (!rewindHeld) {abilities.releaseRewind();rewindEpisode=false;}
         if (rewindHeld) {
             PlayerSnapshot frame = abilities.rewind(player);
             if (frame != null) {
+                if(!rewindEpisode){difficulty.struggle();rewindEpisode=true;}
                 camera.restore(frame.cameraTop());
                 gameOver = false;
                 return;
@@ -81,15 +95,23 @@ public final class ClassicGame {
         environment.advance(dt);
         Platform hit=PhysicsEngine.stepWithContact(player,direction,dt,platformsForCollision(),abilities.gravity(),environment.wind());
         if(hit!=null)for(DynamicPlatform d:dynamic){if(hit.equals(d.at(environment.time())))d.contact(environment.time());}
+        if(hit!=null && abilities.gravity()==GravityDirection.DOWN && hit.y()<bestLandingY-1 && platforms.contains(hit)){
+            bestLandingY=hit.y();difficulty.success();
+        }
         abilities.finishForward();
         camera.follow(player.y());
         score = Math.max(score, (int)Math.max(0, startY - player.y()));
-        if (environment.hits(player,camera) || camera.screenY(player.y()) > GameConfig.VIEWPORT_HEIGHT) { gameOver = true; return; }
+        if (environment.hits(player,camera) || camera.screenY(player.y()) > GameConfig.VIEWPORT_HEIGHT) { gameOver = true; difficulty.struggle(); return; }
+        int before=gems.size();gems.removeIf(g -> g.overlaps(player));collected+=before-gems.size();
+        if(mission().achieved(score,collected)){
+            completed=true;if(progress.complete(world))saveProgress.accept(progress.completed());return;
+        }
         fill();
         // Keep older platforms reachable from the oldest retained snapshot.
         double keepBelow = abilities.oldestCameraTop(camera.top()) + GameConfig.VIEWPORT_HEIGHT + 100;
         platforms.removeIf(p -> p.y() > keepBelow);
         dynamic.removeIf(p -> p.y() > keepBelow);
+        gems.removeIf(g -> g.y()>keepBelow);
     }
     private List<Platform> platformsForCollision() {
         List<Platform> active = new ArrayList<>(platforms);
@@ -97,7 +119,14 @@ public final class ClassicGame {
         if(cloneSwitchActive())active.add(gatedPlatform);
         return active;
     }
-    public void selectWorld(World selected){world=java.util.Objects.requireNonNull(selected);restart();}
+    public void selectWorld(World selected){if(world!=selected)difficulty.reset();world=java.util.Objects.requireNonNull(selected);restart();}
+    public boolean trySelectWorld(World selected){if(!progress.unlocked(selected))return false;selectWorld(selected);return true;}
+    public Mission mission(){return Mission.forWorld(world);}
+    public CampaignProgress progress(){return progress;}
+    public DifficultyManager.Level difficulty(){return difficulty.level();}
+    public List<Gem> gems(){return List.copyOf(gems);}
+    public int collected(){return collected;}
+    public boolean completed(){return completed;}
     public void openMenu(){menu=true;}
     public boolean menu(){return menu;}
     public World world(){return world;}
