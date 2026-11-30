@@ -65,12 +65,12 @@ public final class SwingGameLoop {
         long nowNanos = System.nanoTime();
         int selected=inputState.consumeWorldRequest();
         if(selected==5 || (game.menu() && selected>=0 && selected<5)){
-            if(selected==5)game.openMenu();else {game.selectWorld(com.adventureplatformer.model.World.values()[selected]);state.restart();}
+            if(selected==5)game.openMenu();else {if(game.trySelectWorld(com.adventureplatformer.model.World.values()[selected]))state.restart();}
             // Keep the selection key held until its real release, suppressing repeat.
             inputState.clearHeldInputs();inputState.setWorldKey(selected,true);inputState.consumeWorldRequest();
             fixedStepLoop.resetAccumulator();lastNanos=nowNanos;panel.repaint();return;
         }
-        if(game.menu()) {lastNanos=nowNanos;fixedStepLoop.resetAccumulator();return;}
+        if(game.menu() || game.completed()) {lastNanos=nowNanos;fixedStepLoop.resetAccumulator();return;}
         if(inputState.consumeRestartRequest() && game.gameOver()) {
             game.restart(); state.restart(); inputState.clearHeldInputs();
             fixedStepLoop.resetAccumulator(); lastNanos=nowNanos; panel.repaint(); return;

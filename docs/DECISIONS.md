@@ -107,3 +107,13 @@ Developer confirmed the special ability candidate passed automated and manual ch
 
 ## Milestone 4 sign-off
 Developer confirmed all 47 automated tests and manual world checks passed. Local Git finalization pending. Milestone 5 authorized.
+
+
+## Milestone 5 provisional decisions
+- Adventure missions require score/gems: Sky 1000/3, Forest 1500/4, Lava 2000/5, Cosmic 2500/6. Rewards are next-world unlocks. Classic remains endless. All stages remain generated routes rather than handcrafted destinations. No inventory/currency economy yet.
+- Every second generated static adventure platform carries a gem. Player overlap collects it; ghost cannot collect. Rewind preserves collected gems and peak score to avoid duplication. Missed gems can be replaced by collecting later generated gems. Completion freezes gameplay and M returns to menu.
+- Adaptive difficulty begins NORMAL; five consecutive new highest static landings increase one tier; two consecutive falls or distinct successful rewind episodes decrease one tier. Opposing signals reset the streak. Tiers EASY/NORMAL/HARD use platform widths 110/90/80 and baseline gap/shift offsets -12/0/+8. Only future geometry changes. Difficulty carries through same-world retry, resets when switching worlds, and is not persisted. Hazard frequency remains world-specific. Geometric validation does not prove hazard avoidance.
+- Single-profile local save version v1 stores number of sequentially completed worlds (0–4). Load occurs before EDT starts; writes use a single worker and temporary file replacement. Missing/invalid save starts at zero; invalid read/write logs error. No cross-process locking or database integration yet.
+
+## Milestone 5 sign-off
+Developer confirmed all campaign and adaptive difficulty tests passed. Milestone 6 database and analytics authorized.

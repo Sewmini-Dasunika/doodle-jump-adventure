@@ -13,8 +13,10 @@ Before each task read `docs/PROJECT_CONTEXT.md`, `docs/PROGRESS.md`, `docs/DECIS
 
 Current authorization: Milestones 1–4 verified; campaign and adaptive difficulty batch authorized. Do not automatically commit, merge or push.
 
-Current batch: Milestone 4 verified by developer; finalize locally before applying Milestone 5.
+Current batch: Milestone 5 candidate supplied; verify Java 25 Maven and manual campaign behavior before sign-off.
 
 
 ## Milestone 4 sign-off
 Developer confirmed all 47 automated tests and manual world checks passed. Local Git finalization pending. Milestone 5 authorized.
+
+Current authorization: Milestone 5 verified; Milestone 6 database and analytics authorized.

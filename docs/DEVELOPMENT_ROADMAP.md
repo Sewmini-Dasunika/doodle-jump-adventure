@@ -17,3 +17,7 @@ Planning estimate: 16 development weeks, 3 hours/day, 7 days/week (336 hours), e
 Daily pattern: 30 min planning/learning, 2 h implementation, 30 min verification and commit. Test throughout, not only week 15. Expand worlds only if core milestones remain stable.
 
 Next: Milestone 3 — special abilities. Classic Mode tests and manual checks confirmed; Git release pending locally.
+
+
+## Accelerated Milestone 5
+Campaign and adaptive difficulty implementation supplied; local verification pending. Remaining batches: database and analytics, custom level editor, final integration and visual polish.
