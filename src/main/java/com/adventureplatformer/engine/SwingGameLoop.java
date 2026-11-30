@@ -1,0 +1,83 @@
+package com.adventureplatformer.engine;
+
+import com.adventureplatformer.controller.InputState;
+import com.adventureplatformer.model.GameConfig;
+import com.adventureplatformer.model.GameModeState;
+import com.adventureplatformer.model.SimulationState;
+import com.adventureplatformer.view.GamePanel;
+import java.awt.event.ActionEvent;
+import java.util.Objects;
+import javax.swing.Timer;
+
+/**
+ * Coordinates the EDT Swing {@link Timer} with {@link FixedStepLoop} and panel repaints.
+ */
+public final class SwingGameLoop {
+
+    private static final double NANOS_PER_SECOND = 1_000_000_000.0;
+
+    private final FixedStepLoop fixedStepLoop;
+    private final SimulationState state;
+    private final InputState inputState;
+    private final GamePanel panel;
+    private final Timer timer;
+    private long lastNanos;
+
+    public SwingGameLoop(SimulationState state, InputState inputState, GamePanel panel) {
+        this.state = Objects.requireNonNull(state, "state must not be null");
+        this.inputState = Objects.requireNonNull(inputState, "inputState must not be null");
+        this.panel = Objects.requireNonNull(panel, "panel must not be null");
+        this.fixedStepLoop = new FixedStepLoop(
+                GameConfig.FIXED_DT_SECONDS,
+                GameConfig.MAX_CATCHUP_UPDATES);
+        this.timer = new Timer(GameConfig.TIMER_DELAY_MS, this::onTimerTick);
+        this.timer.setCoalesce(true);
+    }
+
+    /**
+     * Transitions the simulation to RUNNING and starts the Swing timer.
+     */
+    public void start() {
+        state.startRunning();
+        fixedStepLoop.resetAccumulator();
+        lastNanos = System.nanoTime();
+        if (!timer.isRunning()) {
+            timer.start();
+        }
+    }
+
+    /**
+     * Stops the Swing timer cleanly.
+     */
+    public void stop() {
+        if (timer.isRunning()) {
+            timer.stop();
+        }
+    }
+
+    public boolean isRunning() {
+        return timer.isRunning();
+    }
+
+    private void onTimerTick(ActionEvent event) {
+        long nowNanos = System.nanoTime();
+        boolean wasPaused = state.getMode() != GameModeState.RUNNING;
+
+        if (inputState.consumePauseRequest()) {
+            state.togglePause();
+        }
+
+        boolean isPaused = state.getMode() != GameModeState.RUNNING;
+        if (isPaused || wasPaused) {
+            // Do not advance during pause or carry paused wall-clock time across resume.
+            fixedStepLoop.resetAccumulator();
+            lastNanos = nowNanos;
+        } else {
+            double frameDeltaSeconds = (nowNanos - lastNanos) / NANOS_PER_SECOND;
+            lastNanos = nowNanos;
+            fixedStepLoop.stepFrame(frameDeltaSeconds, false, state::advanceTick);
+        }
+
+        panel.repaint();
+    }
+}

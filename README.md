@@ -1,11 +1,33 @@
 # Doodle Jump – Adventure Platformer
-A new single-player vertical adventure platformer built from scratch in Java Swing and Java 2D.
+A new single-player vertical adventure platformer built from scratch in Java 21, Swing, and Java 2D.
 
-Status: preparation; no implementation or runnable build yet.
+Status: **Milestone 1 (Application Foundation) complete** on `feature/foundation` (Swing window, fixed-timestep loop, input bindings, and read-only foundation debug view; no gameplay mechanics implemented yet).
 
-## Development
-Requirements: JDK 21, Maven, Git. MySQL is needed only when persistence is implemented. Planned build verification: `mvn clean test` after Maven initialization. Launch instructions will be added once the entry point exists.
+## Prerequisites
+- JDK 21 (verified with Eclipse Adoptium `21.0.12.1`)
+- Apache Maven 3.x (verified with `3.10.0`)
+- Git (verified with `2.51.0`)
+- MySQL is not required yet (deferred until persistence milestones).
 
-Read `AGENTS.md` and `docs/PROJECT_CONTEXT.md` first. The roadmap defines the current task. No legacy code exists.
+## Build and Test
+```powershell
+mvn clean test
+mvn package
+```
+
+## Launch
+After running `mvn package`:
+
+```powershell
+java -jar target/doodle-jump-adventure-0.1.0-SNAPSHOT.jar
+```
+
+## Controls (Milestone 1 Foundation)
+- `A` / `Left Arrow`: Left movement input indicator
+- `D` / `Right Arrow`: Right movement input indicator
+- `Esc`: Pause / resume simulation
+
+## Documentation & Governance
+Read `AGENTS.md` and `docs/PROJECT_CONTEXT.md` first. `docs/DEVELOPMENT_ROADMAP.md` and `docs/PROGRESS.md` track milestones, technical debt, and verified test outcomes.
 
 Before public release, verify rights to the game name, artwork, sound and other assets; use original or appropriately licensed assets.

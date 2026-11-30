@@ -15,11 +15,19 @@
 - D014: Configurable preliminary physics values (`32 x 40` player, `260` px/s horizontal speed, `1500` px/s^2 gravity, `-650` px/s bounce velocity, `90 x 14` standard platform) subject to gameplay balancing in Milestone 2+.
 - D015: Gameplay mode roadmap: Classic Mode (initial core prototype), Adventure Mode (primary product), Custom Mode (later player-created levels).
 - D016: Local Git repository with `main` as the stable branch and `feature/foundation` for Milestone 1 work; `.gitignore` tracks `.env.example` exception; no remote or GitHub push until approved.
+- D017: Milestone 1 pinned Maven toolchain (`junit-jupiter:5.11.4`, `maven-clean-plugin:3.4.0`, `maven-resources-plugin:3.3.1`, `maven-compiler-plugin:3.13.0`, `maven-surefire-plugin:3.5.2`, `maven-jar-plugin:3.4.2`) and `FixedStepLoop` safety policy (ignore non-finite or `<= 0` elapsed deltas without altering valid fractional accumulator; reset accumulator on pause/resume). Approved 2026-11-30.
 
 ## Provisional decisions requiring future review
 - D008: Use PDF's 16-week schedule adapted to new development; blueprint supplies detail. Schedule not guaranteed.
 - D009: Start rewind with player-only snapshots and expand deliberately; define non-rewindable rewards and energy.
 - D010: Private GitHub repository later; exact multi-branch workflow beyond `main` and `feature/foundation` pending.
+
+## Technical debt and Milestone 2+ follow-ups (2026-11-30 review)
+- TD-01 (**High priority — Milestone 2 Step 1, before player movement**): `InputBinder` uses exact-modifier Swing `KeyStroke` specs (`"pressed A"`, `"released A"`, etc.), so releasing a movement key while `Shift`/`Ctrl`/`Alt` is held can miss the release event. Resolve at the beginning of Milestone 2 before implementing player movement.
+- TD-02 (Low): `GamePanel` allocates `new Font(...)` objects on each `paintComponent` repaint; cache them as `private static final Font` constants when expanding Milestone 2 rendering.
+- TD-03 (Low): `FixedStepLoop.STEP_EPSILON` (`1e-9`) is absolute rather than scaled relative to `fixedDtSeconds`; scale from `fixedDtSeconds` if arbitrary small timesteps are ever introduced.
+- TD-04 (Informational): `SwingGameLoop` calls `panel.repaint()` on every tick even when `PAUSED` and passes `false` directly to `FixedStepLoop.stepFrame` while handling pause reset separately; consider idle repaint optimization and unified pause parameter passing in Milestone 2+.
+- TD-05 (Informational): `.gitignore` narrowed from blanket `*credentials*` to explicit secret/config patterns (`credentials`, `credentials.*`, `*credentials*.{json,properties,yml,yaml,xml,txt,conf,ini,env}`, `*.secret`, `*.secrets`, `secrets/`) so legitimate Java classes are not ignored.
 
 ## Open decisions
 Game title for public release, display scaling/clipping mitigation if needed, physics tuning/balancing, Gravity Switch energy/cooldown, rewind world-state policy, account/login model if added later, campaign stage scope, JSON schema and parser dependency, final DB schema, asset licensing, and release packaging.
