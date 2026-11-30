@@ -19,7 +19,7 @@ $env:DOODLE_DB_USER = 'doodle_app'
 $secret = Read-Host 'MySQL application password' -AsSecureString
 $env:DOODLE_DB_PASSWORD = [System.Net.NetworkCredential]::new('', $secret).Password
 mvn clean package
-java -jar target/doodle-jump-adventure-0.1.0-SNAPSHOT.jar
+java -jar target/doodle-jump-adventure-1.0.0.jar
 ```
 
 These variables are session-local. For a remote database use verified TLS and a restricted account; do not expose the database publicly. The local fallback needs no credentials. Connector/J is included in the shaded executable JAR. When closing the game, the background executor drains queued writes; an unreachable DB can delay process exit. Clear the password from your shell when finished using `Remove-Item Env:DOODLE_DB_PASSWORD`.

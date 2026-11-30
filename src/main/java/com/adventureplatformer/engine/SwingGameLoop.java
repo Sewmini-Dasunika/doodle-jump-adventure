@@ -23,6 +23,8 @@ public final class SwingGameLoop {
     private final ClassicGame game;
     private final Timer timer;
     private long lastNanos;
+    private final com.adventureplatformer.audio.GameAudio audio = new com.adventureplatformer.audio.GameAudio();
+    public com.adventureplatformer.audio.GameAudio audio(){return audio;}
 
     public SwingGameLoop(SimulationState state, InputState inputState, GamePanel panel, ClassicGame game) {
         this.state = Objects.requireNonNull(state, "state must not be null");
@@ -32,7 +34,7 @@ public final class SwingGameLoop {
         this.fixedStepLoop = new FixedStepLoop(
                 GameConfig.FIXED_DT_SECONDS,
                 GameConfig.MAX_CATCHUP_UPDATES);
-        this.timer = new Timer(GameConfig.TIMER_DELAY_MS, this::onTimerTick);
+        this.timer = new Timer(GameConfig.TIMER_DELAY_MS, e -> { onTimerTick(e); audio.observe(game,state); });
         this.timer.setCoalesce(true);
     }
 
@@ -52,6 +54,7 @@ public final class SwingGameLoop {
      * Stops the Swing timer cleanly.
      */
     public void stop() {
+        audio.suspend();
         if (timer.isRunning()) {
             timer.stop();
         }

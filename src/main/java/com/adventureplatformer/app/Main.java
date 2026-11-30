@@ -42,6 +42,7 @@ public final class Main {
     }
 
     private static void createAndShowUi(CampaignProgress progress,java.util.function.IntConsumer save,Runnable closeWriter) {
+        com.adventureplatformer.view.UiTheme.install();
         SimulationState simulationState = new SimulationState();
         InputState inputState = new InputState();
         ClassicGame game = new ClassicGame(System.nanoTime(),progress,save);
@@ -58,6 +59,9 @@ public final class Main {
         frame.setResizable(false);
         frame.setContentPane(gamePanel);
         frame.pack();
+        gamePanel.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("released F2"),"sound");
+        gamePanel.getActionMap().put("sound",new javax.swing.AbstractAction(){public void actionPerformed(java.awt.event.ActionEvent e){boolean mute=gameLoop.audio().toggleMute();frame.setTitle(GameConfig.WINDOW_TITLE+(mute?" [Muted]":""));}});
+        gamePanel.addMouseListener(new java.awt.event.MouseAdapter(){@Override public void mousePressed(java.awt.event.MouseEvent e){if(!game.menu())return;int x=e.getX(),y=e.getY();if(x>=24&&x<gamePanel.getWidth()-24&&y>=115&&y<640){int i=(y-115)/105;if((y-115)%105<88){inputState.setWorldKey(i,true);inputState.setWorldKey(i,false);}}else if(x>=24&&x<gamePanel.getWidth()-24&&y>=gamePanel.getHeight()-80&&y<gamePanel.getHeight()-42){String action=x<gamePanel.getWidth()/2?"editor":"analytics";gamePanel.getActionMap().get(action).actionPerformed(new java.awt.event.ActionEvent(gamePanel,0,action));}}});
         gamePanel.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("pressed T"),"analytics");
         gamePanel.getActionMap().put("analytics",new javax.swing.AbstractAction(){
             @Override public void actionPerformed(java.awt.event.ActionEvent e){
@@ -101,6 +105,7 @@ public final class Main {
             @Override
             public void windowClosed(WindowEvent e) {
                 gameLoop.stop();
+                gameLoop.audio().close();
                 game.finishAttempt();
                 analytics.close();
                 closeWriter.run();

@@ -1,0 +1,2 @@
+# Asset provenance
+All new visual elements are drawn in Java2D by GameArt.java; audio WAVs were synthesized from simple original tone sequences for this project. No external artwork or recordings are bundled. Lilita One and Nunito Sans are obtained using scripts/Install-GameFonts.ps1 and distributed with their SIL Open Font License notices when installed. The working title is not a declaration of trademark clearance.
