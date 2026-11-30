@@ -12,6 +12,10 @@ public final class InputState {
     private boolean dPressed;
     private boolean rightArrowPressed;
 
+    private int worldRequest=-1;
+    private final boolean[] worldKeys=new boolean[6];
+    public void setWorldKey(int index,boolean down){if(down&&!worldKeys[index])worldRequest=index;worldKeys[index]=down;}
+    public int consumeWorldRequest(){int result=worldRequest;worldRequest=-1;return result;}
     private boolean restartKeyDown, restartRequested;
     private boolean pauseKeyDown;
     private boolean pauseRequested;
@@ -110,6 +114,7 @@ public final class InputState {
     public void clearAbilityRequests() { gravityRequested = false; cloneRequested = false; }
 
     public void clearHeldInputs() {
+        java.util.Arrays.fill(worldKeys,false); worldRequest=-1;
         gravityDown = gravityRequested = rewindHeld = cloneDown = cloneRequested = false;
         restartKeyDown=false; restartRequested=false;
         aPressed = false;

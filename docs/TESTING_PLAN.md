@@ -19,3 +19,6 @@ JUnit 5 for pure game logic; manual Swing testing; database integration tests ag
 Build gate after initialization: `mvn clean test`; manually launch and verify affected behavior. Milestone 2: developer confirmed 27 tests and manual checks passed. Milestone 3: 11 additional JUnit tests supplied; Java 25 execution pending.
 
 Milestone 3 manual checks: G toggle/energy/underside bounce, R exact rewind and exhaustion/release, C replay and purple trigger/gate, pause freezes ability timers, focus loss clears R, game-over recovery and Enter resets resources.
+
+## Milestone 4 candidate checks
+Run `mvn clean package` (47 expected tests). Select all five modes using 0–4, verify M returns to the menu and new selection resets state. Verify moving/fading platforms, wind, lava after five seconds, rock warnings and collisions, cosmic storm visibility, ability behavior in each world, pause and rewind clock policy, game over and restart. Test sustained climbing and report unreachable or unfair hazard combinations. Local path validation is not proof of hazard-free gameplay.

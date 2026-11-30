@@ -51,3 +51,6 @@ State for modes, Strategy for variable behavior, Factory for platform creation i
 
 ## Special abilities candidate
 AbilitySystem owns energy, cooldowns, gravity and bounded PlayerHistory; PlayerSnapshot is immutable, ShadowClone replays a copied chronological sequence. ClassicGame coordinates ability requests, camera restore, retention of static platforms and CloneSwitch gate collision. PhysicsEngine and CollisionManager support both gravity directions and platform face types. SwingGameLoop samples requests at fixed steps, handles game-over rewind and pauses timers. GamePanel remains read-only and renders ability meters, ghost, trigger and gate. No new runtime dependencies.
+
+## World systems (Milestone 4 candidate)
+`World` defines immutable tuning. `PlatformGenerator` uses `Reachability` for a static safe route. `DynamicPlatform` owns optional moving/fading surfaces; `EnvironmentSystem` owns forward time, wind and hazards. `ClassicGame` coordinates these with abilities. `InputState`/`InputBinder` carry menu requests; `SwingGameLoop` processes them on the EDT and freezes simulation in menus. `GamePanel` reads world state to render themes and hazards. No persistence yet.

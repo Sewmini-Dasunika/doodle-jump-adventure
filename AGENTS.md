@@ -11,6 +11,10 @@ Before each task read `docs/PROJECT_CONTEXT.md`, `docs/PROGRESS.md`, `docs/DECIS
 - Compile and test changes; report actual results, including failures or unrun checks. Never remove tests to hide failures.
 - Update progress and decision records after approved work. Report changed files, implementation, tests, limitations and next task.
 
-Current authorization: Milestones 1–3 verified; world systems batch authorized. Do not automatically commit, merge or push.
+Current authorization: Milestones 1–4 verified; campaign and adaptive difficulty batch authorized. Do not automatically commit, merge or push.
 
-Current batch: Milestone 3 verified; Milestone 4 next.
+Current batch: Milestone 4 verified by developer; finalize locally before applying Milestone 5.
+
+
+## Milestone 4 sign-off
+Developer confirmed all 47 automated tests and manual world checks passed. Local Git finalization pending. Milestone 5 authorized.

@@ -80,6 +80,12 @@ public final class InputBinder {
         bindKey(inputMap, actionMap, "ability.rewind.released", "released R", false, inputState::setRewindHeld);
         bindKey(inputMap, actionMap, "ability.clone.pressed", "pressed C", true, inputState::setCloneKeyDown);
         bindKey(inputMap, actionMap, "ability.clone.released", "released C", false, inputState::setCloneKeyDown);
+        for(int i=0;i<6;i++){
+            final int index=i;
+            String key=i==5?"M":Integer.toString(i);
+            bindKey(inputMap,actionMap,"world."+key+".pressed","pressed "+key,true,down->inputState.setWorldKey(index,down));
+            bindKey(inputMap,actionMap,"world."+key+".released","released "+key,false,down->inputState.setWorldKey(index,down));
+        }
     }
 
     private static void bindKey(
