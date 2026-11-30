@@ -11,4 +11,4 @@ Before each task read `docs/PROJECT_CONTEXT.md`, `docs/PROGRESS.md`, `docs/DECIS
 - Compile and test changes; report actual results, including failures or unrun checks. Never remove tests to hide failures.
 - Update progress and decision records after approved work. Report changed files, implementation, tests, limitations and next task.
 
-Current authorization: Milestone 1 (Application Foundation) only. Do not implement Milestone 2+ gameplay, persistence, or unrelated future features until assigned.
+Current authorization: Milestone 1 (Application Foundation) is complete. Do not begin Milestone 2+ implementation, merge branches, or add dependencies without explicit developer authorization.
