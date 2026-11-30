@@ -130,3 +130,12 @@ Developer confirmed all 47 automated tests and manual world checks passed. Local
 
 ## Milestone 5 sign-off
 Developer confirmed all 56 JUnit tests and manual campaign/adaptive difficulty checks passed. Local Git finalization pending. Milestone 6 authorized.
+
+## Milestone 6 — Database and analytics candidate
+- Added immutable attempt records, local session history, optional MySQL JDBC mirror and dashboard (T from world menu). Added eight AnalyticsTest methods; expected total 64 tests.
+- Actual verification: Java 21 source compilation and standalone smoke checks passed for action counters, attempt boundaries, serialization, local duplicate handling, aggregation and asynchronous offline persistence. Full Java 25 Maven/JUnit, shaded JAR, live MySQL and GUI verification pending.
+- No local developer Git operations performed. Next after verification: Custom Level Editor.
+
+
+## Milestone 6 sign-off
+Developer confirmed all 64 JUnit tests and manual database/analytics checks passed, including live MySQL synchronization, duplicate prevention and persistence. Local Git finalization remains to be performed. Milestone 7 custom level editor authorized.

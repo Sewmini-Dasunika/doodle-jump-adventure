@@ -1,20 +1,10 @@
-# Preliminary database design
-Not implemented; MySQL/JDBC deferred until weeks 10–11. Final schema depends on approved profile/account scope.
+# Milestone 6 database design
+Single local profile, no authentication UI. MySQL is an optional JDBC mirror; local session history and campaign save remain authoritative. Setup: `database/setup.md`; DDL: `database/schema.sql`.
 
-| Table | Candidate fields |
+| Table | Responsibility |
 |---|---|
-| users | user_id PK, username unique, email/password_hash if accounts, created_at |
-| game_sessions | session_id PK, user_id FK, score, duration_ms, height_reached, falls, collectibles, rewind_count, gravity_switch_count, played_at |
-| worlds | world_id PK, name, unlock requirements |
-| level_progress | user_id FK, world/level reference, completion, best score |
-| custom_levels | level_id PK, user_id FK, title, theme, relative file_path, created_at, updated_at |
-| level_results | result_id PK, session_id FK, level reference, completion_status |
-| player_statistics | optional aggregate cache keyed by user_id |
+| players | Single local player (ID 1) |
+| game_sessions | Immutable attempt record with UUID primary key, world, outcome, score, active duration, gems, landings, falls, accepted gravity switches, successful rewind episodes, accepted clones, difficulty changes |
+| world_progress | Monotonic count of sequentially completed adventure worlds |
 
-Optional later: player_profiles, achievements, player_achievements, game_settings. Decide level identifiers and foreign keys before DDL; do not use ambiguous polymorphic IDs without an explicit design.
-
-## Integrity and security
-PreparedStatement; transactions for related updates; close JDBC resources; no credentials in source control. BCrypt if login included. Validate scores and duration. Derive analytics from sessions initially to avoid inconsistent aggregate caches. Work off EDT. Store custom layouts in versioned JSON with metadata in DB; use safe relative paths and validate imports.
-
-## Planned verification
-Session insert/read, restart persistence, aggregation, foreign key rejection, connection failure, rollback and invalid input. No real credentials or SQL schema generated yet.
+Ability usage and performance counters are stored in the session row, avoiding redundant tables. Custom level metadata is deferred to milestone 7. Aggregates are calculated on demand, not cached as database rows. All inserts are prepared statements and related writes are transactional; repeated UUID inserts are idempotent. Credentials are read from environment variables only; database operations run on a serial background executor. Local history is append-only and malformed rows are skipped with diagnostics. This version is intended for one running instance and one player; no database import or multi-user support. SQL DDL and live JDBC integration require local verification.

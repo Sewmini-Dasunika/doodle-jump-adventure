@@ -128,7 +128,7 @@ public final class GamePanel extends JPanel {
             g.setColor(Color.WHITE);g.setFont(LABEL);g.drawString(i+"  "+worlds[i].title()+(game.progress().unlocked(worlds[i])?"":"  [LOCKED]"),42,y+32);
             g.setFont(SMALL);g.drawString(i==0?notes[i]:"Goal: "+Mission.forWorld(worlds[i]).score()+" | Gems: "+Mission.forWorld(worlds[i]).gems()+(i<=game.progress().completed()?" | Complete":""),42,y+57);
         }
-        g.setColor(Color.WHITE);g.setFont(SMALL);center(g,"Press 0–4 to start | M returns to this menu",h-40,w);
+        g.setColor(Color.WHITE);g.setFont(SMALL);center(g,"0–4: start | M: menu | T: analytics",h-40,w);
     }
     private void drawPlatform(Graphics2D g, Platform p, boolean inverted) {
         int x=(int)Math.round(p.x()),y=screen(p.y());

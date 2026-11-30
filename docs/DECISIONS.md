@@ -117,3 +117,10 @@ Developer confirmed all 47 automated tests and manual world checks passed. Local
 
 ## Milestone 5 sign-off
 Developer confirmed all campaign and adaptive difficulty tests passed. Milestone 6 database and analytics authorized.
+
+## Milestone 6 candidate decisions
+Use a single local profile, local TSV history with UUIDs and optional MySQL mirror via Connector/J. Keep campaign.txt authoritative. Count new attempts finalized on completion or leaving/restarting/closing, including abandoned runs; game-over can be rescued before finalization. Count successful rewind episodes and ability activations, not rejected inputs. No historical backfill, multi-user login or database import. Dashboard aggregates local records and provides a recent-ten score chart; SQL reporting queries included. Database schema is deliberately three tables, with metrics on session rows. Use environment credentials and background JDBC operations. Actual live DB verification pending.
+
+
+## Milestone 6 sign-off
+Developer confirmed all 64 JUnit tests and manual database/analytics checks passed, including live MySQL synchronization, duplicate prevention and persistence. Local Git finalization remains to be performed. Milestone 7 custom level editor authorized.

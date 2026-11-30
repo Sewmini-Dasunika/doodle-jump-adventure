@@ -20,3 +20,9 @@ Current batch: Milestone 5 candidate supplied; verify Java 25 Maven and manual c
 Developer confirmed all 47 automated tests and manual world checks passed. Local Git finalization pending. Milestone 5 authorized.
 
 Current authorization: Milestone 5 verified; Milestone 6 database and analytics authorized.
+
+Current batch: Milestone 6 candidate supplied; verify Java 25 build, dashboard, offline and MySQL synchronization before sign-off.
+
+
+## Milestone 6 sign-off
+Developer confirmed all 64 JUnit tests and manual database/analytics checks passed, including live MySQL synchronization, duplicate prevention and persistence. Local Git finalization remains to be performed. Milestone 7 custom level editor authorized.

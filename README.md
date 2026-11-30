@@ -55,3 +55,10 @@ Developer confirmed all 47 automated tests and manual world checks passed. Local
 
 ## Adventure campaign (Milestone 5 candidate)
 Classic remains endless. On a fresh save, only Classic and Sky Kingdom are selectable. Press 1–4 to choose an unlocked world; M returns to the menu, including after victory. Collect gold diamonds and reach the score target shown on the HUD to complete a stage. Completion unlocks the next world; completing Cosmic finishes the campaign. Gems are consumed permanently within the current run, including during rewind. Restarting a run resets gems and score. A single local save at `%USERPROFILE%\.doodle-jump-adventure\campaign.txt` remembers unlocked worlds; no database is used yet. Save failures are logged to the terminal. Do not run multiple game instances against the same save. Difficulty affects future adventure platform width and spacing, not existing geometry; it is not persisted. Classic retains normal generation. Run `mvn clean package` with Java 25. Expected suite: 56 tests. Earlier prototype descriptions above are historical.
+
+## Player analytics (Milestone 6)
+Press **T** on the world menu to view recorded attempts, performance totals and the recent score chart. Local history works without MySQL. For optional MySQL setup see [database/setup.md](database/setup.md). Build with `mvn clean package` and launch the existing executable JAR; Connector/J is bundled. Java 25 remains required. No real credentials belong in Git.
+
+
+## Milestone 6 sign-off
+Developer confirmed all 64 JUnit tests and manual database/analytics checks passed, including live MySQL synchronization, duplicate prevention and persistence. Local Git finalization remains to be performed. Milestone 7 custom level editor authorized.
