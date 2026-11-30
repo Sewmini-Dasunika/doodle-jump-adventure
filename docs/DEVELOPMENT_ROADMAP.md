@@ -16,4 +16,4 @@ Planning estimate: 16 development weeks, 3 hours/day, 7 days/week (336 hours), e
 
 Daily pattern: 30 min planning/learning, 2 h implementation, 30 min verification and commit. Test throughout, not only week 15. Expand worlds only if core milestones remain stable.
 
-Next: Milestone 1 complete on `feature/foundation` (pending merge approval into `main`). At the start of Milestone 2, resolve the modifier-sensitive keyboard release issue (`TD-01` in `DECISIONS.md`) **before** implementing player movement.
+Next: Milestone 3 — special abilities. Classic Mode tests and manual checks confirmed; Git release pending locally.

@@ -11,15 +11,4 @@ Before each task read `docs/PROJECT_CONTEXT.md`, `docs/PROGRESS.md`, `docs/DECIS
 - Compile and test changes; report actual results, including failures or unrun checks. Never remove tests to hide failures.
 - Update progress and decision records after approved work. Report changed files, implementation, tests, limitations and next task.
 
-Current authorization: Milestone 1 (Application Foundation) is complete. Do not begin Milestone 2+ implementation, merge branches, or add dependencies without explicit developer authorization.
-
-## Current Development Authorization
-
-- Milestone 1 — Application Foundation: Completed, verified, merged and published to GitHub.
-- Milestone 2 — Classic Mode Core Gameplay: In progress.
-- M2.1 — Keyboard Input Correction: Completed.
-- Current task: M2.2 — Player Model.
-- Development environment: Visual Studio Code.
-- Development branch: `feature/core-gameplay`.
-
-Continue implementing one approved development task at a time. Preserve existing verified functionality and run regression tests after each implementation.
+Current authorization: Milestones 1 and 2 verified; developer authorized Milestone 3 ability implementation. Future milestones require explicit authorization. Do not automatically commit, merge or push.

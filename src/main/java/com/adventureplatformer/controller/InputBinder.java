@@ -72,6 +72,8 @@ public final class InputBinder {
         bindKey(inputMap, actionMap,
                 "game.pause.released", "released ESCAPE",
                 false, inputState::setPauseKeyDown);
+        bindKey(inputMap, actionMap, "game.restart.pressed", "pressed ENTER", true, inputState::setRestartKeyDown);
+        bindKey(inputMap, actionMap, "game.restart.released", "released ENTER", false, inputState::setRestartKeyDown);
     }
 
     private static void bindKey(

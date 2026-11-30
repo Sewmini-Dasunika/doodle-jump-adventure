@@ -87,3 +87,16 @@ Verification:
 - `javap -verbose target/classes/com/adventureplatformer/app/Main.class` reported class-file major version 69 (Java 25).
 
 No commits or pushes were created, as required. Java 25 is installed locally, but the shell's default `java` remains Java 21; set `JAVA_HOME` to the Java 25 installation before running Maven in this environment.
+
+## Accelerated Classic Mode implementation (M2.2–M2.10)
+
+Completed: developer confirmed all 27 JUnit tests and all Classic Mode manual verification checks passed.
+- Added Player, Platform, PhysicsEngine, CollisionManager, Camera, PlatformGenerator and ClassicGame.
+- Integrated fixed-step simulation, automatic bounce, horizontal clamping, upward camera, height score, game over and Enter restart.
+- Added seven JUnit regression tests; existing tests retained.
+- Java 21 compatibility compilation and standalone headless smoke checks passed in the preparation environment; Java 25 Maven/JUnit execution and interactive testing must be confirmed on the developer's machine.
+- Java 25 migration was committed and pushed as 7ef12c1 (developer terminal evidence).
+- M2.11 prototype verification passed; additional balancing can continue during integration. M2.12 Git commit, merge, tag and push are pending until performed locally.
+
+## Milestone 2 sign-off
+Developer confirmed all Classic Mode checks passed. Stable source is ready for local commit and merge; no remote operations performed by this update.

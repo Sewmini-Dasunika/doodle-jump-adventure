@@ -12,6 +12,7 @@ public final class InputState {
     private boolean dPressed;
     private boolean rightArrowPressed;
 
+    private boolean restartKeyDown, restartRequested;
     private boolean pauseKeyDown;
     private boolean pauseRequested;
 
@@ -87,7 +88,14 @@ public final class InputState {
     /**
      * Clears all held movement flags, pause key state, and pending pause requests.
      */
+    public void setRestartKeyDown(boolean down) {
+        if(down && !restartKeyDown) restartRequested=true;
+        restartKeyDown=down;
+    }
+    public boolean consumeRestartRequest(){boolean requested=restartRequested;restartRequested=false;return requested;}
+
     public void clearHeldInputs() {
+        restartKeyDown=false; restartRequested=false;
         aPressed = false;
         leftArrowPressed = false;
         dPressed = false;

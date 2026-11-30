@@ -79,3 +79,11 @@ Normal key press bindings remain unchanged to avoid unintentionally activating m
 - Improved reliability of player movement input.
 - Existing application architecture preserved.
 - Future gameplay abilities can follow the same input-binding strategy where appropriate.
+
+### Classic Mode candidate decisions
+- Retain fixed 60 UPS and existing baseline physics values.
+- Standard platforms are one-way; swept feet crossing selects the first landing surface.
+- Seeded baseline generation uses 65–95 px vertical and at most 75 px horizontal gaps; this is conservative geometry, not a full adventure reachability validator.
+- Camera moves upward only; score is maximum height in pixels above spawn. Enter restarts the same seeded layout after game over.
+- Placeholder Java2D graphics; no new runtime dependencies.
+- Final gameplay balancing and approval remain pending.

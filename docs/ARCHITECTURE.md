@@ -44,3 +44,7 @@ State for modes, Strategy for variable behavior, Factory for platform creation i
 
 ## Maven structure
 `src/main/java`, `src/main/resources`, `src/test/java`, `pom.xml`. Coordinates: `com.adventureplatformer:doodle-jump-adventure:0.1.0-SNAPSHOT` (`jar` packaging, UTF-8, Java 25 compiler target, JUnit 5 test dependency only initially). Database and JSON dependencies are deferred until their respective milestones.
+
+
+## Classic Mode
+`ClassicGame` owns Player, Platform list, Camera, PlatformGenerator, and score. `PhysicsEngine` applies movement and gravity and delegates swept landing detection to `CollisionManager`. `SwingGameLoop` advances the game on fixed simulation steps and coordinates lifecycle; `GamePanel` reads the world and renders it without mutation. The world model does not depend on Swing.

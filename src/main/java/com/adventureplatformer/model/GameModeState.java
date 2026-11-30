@@ -6,5 +6,6 @@ package com.adventureplatformer.model;
 public enum GameModeState {
     READY,
     RUNNING,
-    PAUSED
+    PAUSED,
+    GAME_OVER
 }
