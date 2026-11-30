@@ -1,6 +1,8 @@
 package com.adventureplatformer.app;
 
 import com.adventureplatformer.controller.InputBinder;
+import com.adventureplatformer.analytics.*;
+import com.adventureplatformer.view.AnalyticsDialog;
 import com.adventureplatformer.controller.InputState;
 import com.adventureplatformer.engine.SwingGameLoop;
 import com.adventureplatformer.engine.ClassicGame;
@@ -44,6 +46,8 @@ public final class Main {
         InputState inputState = new InputState();
         ClassicGame game = new ClassicGame(System.nanoTime(),progress,save);
         game.openMenu();
+        AnalyticsService analytics=new AnalyticsService(new SessionStore(Path.of(System.getProperty("user.home"),".doodle-jump-adventure","sessions.tsv")),MySqlStore.fromEnvironment(),progress.completed());
+        game.setSessionSink(session -> analytics.record(session,progress.completed()));
         GamePanel gamePanel = new GamePanel(simulationState, game);
         InputBinder.bind(gamePanel, inputState);
 
@@ -54,6 +58,13 @@ public final class Main {
         frame.setResizable(false);
         frame.setContentPane(gamePanel);
         frame.pack();
+        gamePanel.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("pressed T"),"analytics");
+        gamePanel.getActionMap().put("analytics",new javax.swing.AbstractAction(){
+            @Override public void actionPerformed(java.awt.event.ActionEvent e){
+                if(!game.menu())return;
+                AnalyticsDialog.show(frame,analytics,progress.completed());
+            }
+        });
 
         Rectangle maxBounds = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         Dimension frameSize = frame.getSize();
@@ -79,6 +90,8 @@ public final class Main {
             @Override
             public void windowClosed(WindowEvent e) {
                 gameLoop.stop();
+                game.finishAttempt();
+                analytics.close();
                 closeWriter.run();
             }
         });
