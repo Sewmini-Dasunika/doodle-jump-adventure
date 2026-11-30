@@ -13,7 +13,7 @@
 ## Milestone 1 — Application Foundation (Authorized 2026-11-30)
 - [x] Documentation baseline updated and committed on `main` (`3146428`)
 - [x] `feature/foundation` branch created
-- [x] Maven `pom.xml` (`com.adventureplatformer:doodle-jump-adventure:0.1.0-SNAPSHOT`, Java 21, JUnit 5)
+- [x] Maven `pom.xml` (`com.adventureplatformer:doodle-jump-adventure:0.1.0-SNAPSHOT`, initial Java 21 baseline later upgraded by the Java 25 runtime task, JUnit 5)
 - [x] Nine foundation classes implemented (`app`, `model`, `controller`, `engine`, `view`)
 - [x] JUnit 5 tests passing (`mvn clean test`) and executable JAR built (`mvn package`)
 - [x] Manual GUI verification by developer (2026-11-30)
@@ -68,3 +68,22 @@ Verification:
 Technical debt item `TD-01` resolved.
 
 Next task: M2.2 — Player Model.
+
+## Java Runtime Upgrade — Java 25 LTS (2026-11-30)
+
+Status: Completed
+
+Changes:
+- Raised the Maven compiler release and project description to Java 25.
+- Updated the active Java requirement in `AGENTS.md`, `README.md`, project context, and architecture documentation.
+- Recorded the runtime-target decision in `DECISIONS.md`; retained Java 21 as historical baseline context.
+- No dependencies, source APIs, or application architecture changed.
+
+Verification:
+- Baseline on JDK 21: `mvn clean compile test-compile -q` and `mvn clean test -q` succeeded; 20 tests passed, 0 failures, 0 errors, 0 skipped.
+- Target runtime: Eclipse Temurin `25.0.5.1+2`, Maven 3.10.0.
+- Target compile: `mvn clean test-compile -q` succeeded with Java 25.
+- Target regression tests: `mvn clean test -q` succeeded; 20 tests passed, 0 failures, 0 errors, 0 skipped.
+- `javap -verbose target/classes/com/adventureplatformer/app/Main.class` reported class-file major version 69 (Java 25).
+
+No commits or pushes were created, as required. Java 25 is installed locally, but the shell's default `java` remains Java 21; set `JAVA_HOME` to the Java 25 installation before running Maven in this environment.
