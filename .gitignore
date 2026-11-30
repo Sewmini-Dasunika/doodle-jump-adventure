@@ -44,7 +44,6 @@ $RECYCLE.BIN/
 !.env.example
 *.local.properties
 credentials
-credentials.*
 *credentials*.json
 *credentials*.properties
 *credentials*.yml
