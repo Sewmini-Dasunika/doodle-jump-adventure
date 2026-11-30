@@ -96,3 +96,14 @@ Normal key press bindings remain unchanged to avoid unintentionally activating m
 
 ## Milestone 3 verification
 Developer confirmed the special ability candidate passed automated and manual checks; retain player-only rewind and non-refundable resources as the baseline.
+
+## Milestone 4 baseline decisions
+- All worlds selectable immediately for testing; M abandons current run. Classic remains the abilities-enabled baseline.
+- Static platforms form a validated ordinary-gravity route; optional moving platforms oscillate horizontally, disappearing platforms return after two forward seconds. Moving surfaces use per-step positions, not continuous relative-motion sweeps.
+- Reachability uses discrete vertical integration with conservative center-to-center horizontal travel, an 8px margin and worst-case wind. Twelve attempts then a checked vertical fallback. This is local geometric feasibility, not a full-game solver.
+- Wind contributes horizontal velocity; lava rises at 24px/s after a five-second grace period; rock warning precedes falling rock; Cosmic storms dim visibility. Rock path is viewport-relative; hazards are not included in reachability validation.
+- Environment clock and dynamic platform state freeze during successful rewind but are not restored; player may rewind into a hazard and must escape or retry. Restart resets all world state and repeats the seed. No extra dependencies.
+
+
+## Milestone 4 sign-off
+Developer confirmed all 47 automated tests and manual world checks passed. Local Git finalization pending. Milestone 5 authorized.

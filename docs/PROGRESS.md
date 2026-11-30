@@ -110,3 +110,14 @@ Developer confirmed all Classic Mode checks passed. Stable source is ready for l
 
 ## Milestone 3 sign-off
 Developer confirmed all 38 JUnit tests and all manual ability checks passed. Git finalization remains a local operation. Milestone 4 world-system implementation authorized.
+
+## Milestone 4 — World systems candidate
+- Added keyboard world selection (0 Classic, 1 Sky Kingdom, 2 Enchanted Forest, 3 Lava Realm, 4 Cosmic Dimension; M returns to menu and abandons current run).
+- Added themed world settings, seeded validated static routes, optional moving/fading platforms, sinusoidal wind, rising lava, storm dimming and telegraphed falling rocks.
+- Added nine WorldSystemsTest cases; expected total 47 tests. Java 21 source compilation and independent smoke runs passed: 50,000 deterministic route transitions, 50,000 world updates, five world renderings and menu, fading/lava checks and previous ability smoke suite (50,000 randomized ticks).
+- Full Java 25 Maven/JUnit and interactive verification pending; no Git operations performed here.
+- All worlds currently endless prototypes. Stage goals, missions, collectibles, unlocking, adaptive difficulty and persistent progression are deferred. Geometry validator does not prove hazard avoidance or ability-dependent routes.
+
+
+## Milestone 4 sign-off
+Developer confirmed all 47 automated tests and manual world checks passed. Local Git finalization pending. Milestone 5 authorized.

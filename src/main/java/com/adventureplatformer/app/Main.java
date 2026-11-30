@@ -32,6 +32,7 @@ public final class Main {
         SimulationState simulationState = new SimulationState();
         InputState inputState = new InputState();
         ClassicGame game = new ClassicGame(System.nanoTime());
+        game.openMenu();
         GamePanel gamePanel = new GamePanel(simulationState, game);
         InputBinder.bind(gamePanel, inputState);
 

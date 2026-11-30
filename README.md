@@ -44,3 +44,10 @@ A/D or arrows: move; Esc: pause/resume; Enter: restart after falling. Jumping is
 - `C`: Replay recent movement as a non-physical shadow (up to 3 seconds, 0.25 seconds minimum history, 5-second cooldown). The purple spawn trigger activates a bonus platform only while a ghost overlaps it. Try C soon after starting/restarting to observe this demonstration.
 - Rewind preserves peak score and energy already consumed, cancels active ghosts, and discards rewound history. Static generated platforms are retained for the rewind window. Future dynamic hazards and world-wide rewind are not implemented.
 - Esc pauses forward simulation, ability timers and ghost playback; Enter restarts after game over.
+
+## World systems prototype
+Start with 0 Classic, 1 Sky Kingdom, 2 Enchanted Forest, 3 Lava Realm or 4 Cosmic Dimension. M returns to world selection (abandons current run). A/D or arrows move, G toggles gravity, R rewinds, C summons a clone, Esc pauses, Enter restarts after game over. Blue platforms move; purple optional platforms fade on contact and return after two seconds. Orange warning columns signal rocks. Lava begins rising after five forward seconds. All worlds are currently endless test environments, not completed campaign stages.
+
+
+## Milestone 4 sign-off
+Developer confirmed all 47 automated tests and manual world checks passed. Local Git finalization pending. Milestone 5 authorized.

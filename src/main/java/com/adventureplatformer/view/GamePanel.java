@@ -2,6 +2,8 @@ package com.adventureplatformer.view;
 
 import com.adventureplatformer.engine.AbilitySystem;
 import com.adventureplatformer.engine.ClassicGame;
+import com.adventureplatformer.engine.DynamicPlatform;
+import com.adventureplatformer.engine.EnvironmentSystem;
 import com.adventureplatformer.model.*;
 import javax.swing.JPanel;
 import java.awt.*;
@@ -26,16 +28,34 @@ public final class GamePanel extends JPanel {
         try {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             int w = getWidth(), h = getHeight();
+            if(game.menu()){drawMenu(g,w,h);return;}
             AbilitySystem a = game.abilities();
+            EnvironmentSystem env=game.environment();
+            Color[] theme=theme(game.world());
             boolean inverted = a.gravity() == GravityDirection.UP;
-            g.setPaint(new GradientPaint(0,0,inverted ? new Color(46,25,72) : new Color(19,32,55),
-                    0, h, new Color(42,75,97)));
+            g.setPaint(new GradientPaint(0,0,inverted ? new Color(46,25,72) : theme[0],
+                    0, h, theme[1]));
             g.fillRect(0,0,w,h);
             g.setColor(new Color(255,255,255,22));
             int offset = Math.floorMod((int)Math.floor(-game.camera().top()),40);
             for (int y=offset;y<h;y+=40) g.drawLine(0,y,w,y);
             for (int x=0;x<w;x+=40) g.drawLine(x,0,x,h);
             for (Platform p : game.platforms()) drawPlatform(g,p,inverted);
+            for(DynamicPlatform d:game.dynamicPlatforms()){
+                Platform p=d.at(env.time()); if(p==null)continue;
+                g.setColor(d.kind()==DynamicPlatform.Kind.MOVING?BLUE:PURPLE);
+                g.fillRoundRect((int)p.x(),screen(p.y()),p.width(),p.height(),8,8);
+                g.setColor(Color.WHITE);g.setFont(SMALL);
+                g.drawString(d.kind()==DynamicPlatform.Kind.MOVING?"MOVING":"FADES",(int)p.x()+4,screen(p.y())-4);
+            }
+            if(Double.isFinite(env.lavaY())){
+                int ly=screen(env.lavaY());if(ly<h){g.setColor(new Color(190,50,20));g.fillRect(0,Math.max(0,ly),w,h-Math.max(0,ly));g.setColor(new Color(255,170,55));g.drawLine(0,ly,w,ly);}
+            }
+            if(env.rockEnabled()){
+                int rx=(int)env.rockX(),ry=(int)env.rockScreenY();
+                if(env.rockWarning()){g.setColor(new Color(255,160,80,90));g.fillRect(rx,0,22,h);}
+                else {g.setColor(new Color(240,135,80));g.fillOval(rx,ry,22,22);}
+            }
             CloneSwitch trigger = game.cloneSwitch();
             int tx = (int)trigger.x(), ty = screen(trigger.y());
             g.setColor(game.cloneSwitchActive() ? new Color(192,132,252,100) : new Color(192,132,252,35));
@@ -58,17 +78,18 @@ public final class GamePanel extends JPanel {
             if (ghost != null) drawPlayer(g,(int)ghost.x(),screen(ghost.y()),new Color(192,132,252,135),ghost.gravity()==GravityDirection.UP);
             Player p = game.player();
             drawPlayer(g,(int)Math.round(p.x()),screen(p.y()),a.rewinding()?BLUE:GOLD,inverted);
+            if(env.storm()) {g.setColor(new Color(12,14,34,100));g.fillRect(0,0,w,h);}
             // Compact HUD retains visibility of the playfield.
             g.setColor(new Color(12,20,35,235));g.fillRoundRect(12,12,w-24,108,14,14);
-            g.setFont(LABEL);g.setColor(Color.WHITE);g.drawString("ABILITIES  /  SCORE  "+game.score(),25,35);
-            g.setFont(SMALL);g.drawString("A/D or arrows: move   Esc: pause",25,55);
+            g.setFont(LABEL);g.setColor(Color.WHITE);g.drawString(game.world().title().toUpperCase(java.util.Locale.ROOT)+" / "+game.score(),25,35);
+            g.setFont(SMALL);g.drawString("A/D: move   Esc: pause   M: worlds",25,55);
             int col=(w-56)/3;
             meter(g,25,67,col-8,"G: "+(inverted?"UP":"DOWN"),a.gravityFraction(),PURPLE);
             meter(g,25+col,67,col-8,"R: rewind",a.availableRewindFraction(),BLUE);
             String clone=a.cloneRemainingTicks()>0?"C: ghost":a.cloneCooldownTicks()>0?"C: cooldown":a.historySize()<15?"C: recording":"C: ready";
             meter(g,25+2*col,67,col-8,clone,a.cloneRemainingTicks()>0?a.cloneRemainingTicks()/(double)AbilitySystem.HISTORY_TICKS:
                     1-a.cloneCooldownTicks()/(double)AbilitySystem.CLONE_COOLDOWN_TICKS,PURPLE);
-            g.setColor(Color.WHITE);g.drawString(a.rewinding()?"REWINDING — release R to resume":"Hold R to rewind; G and C are single presses",25,110);
+            g.setColor(Color.WHITE);g.drawString(a.rewinding()?"REWINDING — release R to resume":(env.storm()?"STORM — reduced visibility":game.world()==World.LAVA?"Lava rising after 5s — keep climbing":String.format(java.util.Locale.ROOT,"Wind: %+.0f px/s | Hold R to rewind",env.wind())),25,110);
             if (state.getMode()==GameModeState.PAUSED || game.gameOver()) {
                 g.setColor(new Color(0,0,0,170));g.fillRect(0,0,w,h);
                 g.setColor(Color.WHITE);g.setFont(TITLE);center(g,game.gameOver()?"GAME OVER":"PAUSED",h/2-25,w);
@@ -76,6 +97,28 @@ public final class GamePanel extends JPanel {
                 if (game.gameOver()) {g.setFont(SMALL);center(g,game.abilities().canRewind()?"Hold R to recover or Enter to restart":"Press Enter to restart",h/2+40,w);}
             }
         } finally { g.dispose(); }
+    }
+    private static Color[] theme(World world){
+        return switch(world){
+            case CLASSIC -> new Color[]{new Color(19,32,55),new Color(42,75,97)};
+            case SKY -> new Color[]{new Color(24,76,124),new Color(91,151,180)};
+            case FOREST -> new Color[]{new Color(16,49,39),new Color(48,94,62)};
+            case LAVA -> new Color[]{new Color(64,21,27),new Color(112,51,25)};
+            case COSMIC -> new Color[]{new Color(23,17,58),new Color(66,38,91)};
+        };
+    }
+    private static void drawMenu(Graphics2D g,int w,int h){
+        g.setPaint(new GradientPaint(0,0,new Color(12,20,35),0,h,new Color(35,49,75)));g.fillRect(0,0,w,h);
+        g.setColor(Color.WHITE);g.setFont(TITLE);center(g,"DOODLE JUMP",55,w);
+        g.setFont(LABEL);center(g,"Choose a world",85,w);
+        String[] notes={"Endless baseline + abilities","Wind and moving platforms","Wind and fading platforms","Rising lava and falling rocks","Storms, rocks and mixed platforms"};
+        World[] worlds=World.values();
+        for(int i=0;i<worlds.length;i++){
+            int y=115+i*105; Color[] colors=theme(worlds[i]);g.setColor(colors[1]);g.fillRoundRect(24,y,w-48,88,14,14);
+            g.setColor(Color.WHITE);g.setFont(LABEL);g.drawString(i+"  "+worlds[i].title(),42,y+32);
+            g.setFont(SMALL);g.drawString(notes[i],42,y+57);
+        }
+        g.setColor(Color.WHITE);g.setFont(SMALL);center(g,"Press 0–4 to start | M returns to this menu",h-40,w);
     }
     private void drawPlatform(Graphics2D g, Platform p, boolean inverted) {
         int x=(int)Math.round(p.x()),y=screen(p.y());
