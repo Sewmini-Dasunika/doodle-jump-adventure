@@ -25,3 +25,46 @@
 - 2026-11-30: Developer completed all 10 manual GUI checks (successful launch, window fits screen, tick count and elapsed time advance, individual and overlapping movement keys work, `Esc` pauses once with auto-repeat suppressed, `Esc` resumes without time jump, focus loss clears held inputs, clean exit). Final read-only code review completed with 0 Critical/High/Medium findings; 5 Low/Informational follow-ups logged (`TD-01`–`TD-05` in `DECISIONS.md`, with `TD-01` modifier-sensitive key release prioritized before Milestone 2 player movement). Latest verification: `mvn clean test` (15 passed, 0 failures, 0 errors, 0 skipped) and `mvn package` succeeded. Next: awaiting merge approval into `main` and authorization for Milestone 2 (starting with `TD-01` fix before player movement).
 
 For each task append date, task, files, actual build/test outcomes, unresolved issues and next task.
+
+## Milestone 2 — Classic Mode Core Gameplay
+
+Development environment: Visual Studio Code  
+Development branch: `feature/core-gameplay`
+
+### Development Checklist
+
+- [x] M2.1 — Correct modifier-sensitive keyboard input handling
+- [ ] M2.2 — Implement Player model
+- [ ] M2.3 — Implement Platform model
+- [ ] M2.4 — Implement player movement and gravity
+- [ ] M2.5 — Implement collision detection and automatic bouncing
+- [ ] M2.6 — Implement vertical camera scrolling
+- [ ] M2.7 — Implement basic platform generation
+- [ ] M2.8 — Implement scoring system
+- [ ] M2.9 — Implement game-over and restart functionality
+- [ ] M2.10 — Integrate gameplay rendering
+- [ ] M2.11 — Automated testing and gameplay balancing
+- [ ] M2.12 — Documentation and milestone release
+
+### M2.1 — Keyboard Input Correction
+
+Status: Completed
+
+Changes:
+- Corrected modifier-sensitive key release handling in `InputBinder.java`.
+- Registered release bindings for all 32 combinations of five keyboard modifiers.
+- Preserved existing movement activation and pause behaviour.
+- Added `InputBinderTest.java` with five regression tests.
+- Preserved the existing `InputState` implementation.
+
+Verification:
+- Automated unit tests: 20 passed, 0 failures, 0 errors, 0 skipped.
+- Maven package: BUILD SUCCESS.
+- All manual keyboard regression tests passed.
+- Overlapping movement keys verified.
+- Modified key release behaviour verified.
+- Pause, resume and focus-loss behaviour verified.
+
+Technical debt item `TD-01` resolved.
+
+Next task: M2.2 — Player Model.

@@ -33,3 +33,48 @@
 Game title for public release, display scaling/clipping mitigation if needed, physics tuning/balancing, Gravity Switch energy/cooldown, rewind world-state policy, account/login model if added later, campaign stage scope, JSON schema and parser dependency, final DB schema, asset licensing, and release packaging.
 
 Record future decisions with date, alternatives, rationale, consequences and approval status.
+
+### TD-01 — Modifier-Sensitive Keyboard Release Resolution
+
+**Status:** Resolved
+
+**Date:** 2026-11-30
+
+**Milestone:** M2.1 — Classic Mode Core Gameplay
+
+**Problem:**
+
+The original Swing Key Bindings matched exact keyboard modifier masks. Releasing a movement key while Shift, Ctrl, Alt or another modifier was held could cause the release event to be missed, leaving the movement state incorrectly active.
+
+**Decision:**
+
+Retain the existing Swing InputMap and ActionMap architecture and register key release bindings for every combination of the following keyboard modifiers:
+
+- Shift
+- Ctrl
+- Alt
+- Meta
+- AltGraph
+
+**Rationale:**
+
+This approach resolves the stuck-input issue without introducing global keyboard listeners, additional dependencies or major architectural changes.
+
+Normal key press bindings remain unchanged to avoid unintentionally activating movement during keyboard shortcuts.
+
+**Implementation:**
+
+- Modified `InputBinder.java`.
+- Added `InputBinderTest.java`.
+- Preserved the existing `InputState.java` implementation.
+
+**Verification:**
+
+- Regression tests cover modified key releases, overlapping movement inputs and Escape key reactivation.
+- All manual keyboard regression tests passed.
+
+**Consequences:**
+
+- Improved reliability of player movement input.
+- Existing application architecture preserved.
+- Future gameplay abilities can follow the same input-binding strategy where appropriate.
