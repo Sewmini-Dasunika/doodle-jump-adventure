@@ -1,7 +1,7 @@
 # Doodle Jump – Adventure Platformer
 A new single-player vertical adventure platformer built from scratch in Java 25, Swing, and Java 2D.
 
-Status: **Milestone 2 — playable Classic Mode**, verified by developer; local milestone release pending.
+Status: **Milestone 3 — Special Abilities candidate**. Milestone 2 gameplay verified by developer; local Milestone 3 verification pending.
 
 ## Prerequisites
 - JDK 25 (verified with Eclipse Temurin `25.0.5.1+2`)
@@ -36,4 +36,11 @@ Before public release, verify rights to the game name, artwork, sound and other 
 
 ## Classic Mode
 Run `mvn clean package`, then `java -jar target/doodle-jump-adventure-0.1.0-SNAPSHOT.jar` with JDK 25.
-A/D or arrows: move; Esc: pause/resume; Enter: restart after falling. Jumping is automatic. Score tracks maximum height. Advanced abilities and adventure features are not yet implemented.
+A/D or arrows: move; Esc: pause/resume; Enter: restart after falling. Jumping is automatic. Score tracks maximum height. Special abilities are available in this prototype; adventure worlds and other advanced systems remain pending.
+
+## Special abilities prototype
+- `G`: Toggle gravity. Reversed gravity uses a 2-second energy budget, recharges at quarter speed during normal forward gameplay, and has a 0.5-second reactivation cooldown after returning down.
+- Hold `R`: Rewind up to 3 seconds of recorded player movement and camera position. Release to resume. Rewind can recover from game over if history and energy remain. After exhaustion release R before trying again.
+- `C`: Replay recent movement as a non-physical shadow (up to 3 seconds, 0.25 seconds minimum history, 5-second cooldown). The purple spawn trigger activates a bonus platform only while a ghost overlaps it. Try C soon after starting/restarting to observe this demonstration.
+- Rewind preserves peak score and energy already consumed, cancels active ghosts, and discards rewound history. Static generated platforms are retained for the rewind window. Future dynamic hazards and world-wide rewind are not implemented.
+- Esc pauses forward simulation, ability timers and ghost playback; Enter restarts after game over.

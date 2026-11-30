@@ -16,4 +16,6 @@ JUnit 5 for pure game logic; manual Swing testing; database integration tests ag
 | Editor | placement, invalid objects, JSON round trip, malformed input, playable route |
 | Performance | responsive UI, bounded history and world objects, no I/O on EDT |
 
-Build gate after initialization: `mvn clean test`; manually launch and verify affected behavior. No tests run yet because source code does not exist.
+Build gate after initialization: `mvn clean test`; manually launch and verify affected behavior. Milestone 2: developer confirmed 27 tests and manual checks passed. Milestone 3: 11 additional JUnit tests supplied; Java 25 execution pending.
+
+Milestone 3 manual checks: G toggle/energy/underside bounce, R exact rewind and exhaustion/release, C replay and purple trigger/gate, pause freezes ability timers, focus loss clears R, game-over recovery and Enter resets resources.

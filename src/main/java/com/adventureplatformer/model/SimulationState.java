@@ -61,6 +61,7 @@ public final class SimulationState {
         elapsedSimSeconds += dtSeconds;
     }
 
+    public void recoverFromGameOver(){if(mode==GameModeState.GAME_OVER)mode=GameModeState.RUNNING;}
     public void endGame(){mode=GameModeState.GAME_OVER;}
     public void restart(){mode=GameModeState.RUNNING;tickCount=0;elapsedSimSeconds=0;}
 

@@ -8,4 +8,5 @@ public final class Camera {
     public double top(){return top;}
     public double screenY(double worldY){return worldY-top;}
     public void reset(){top=0;}
+    public void restore(double savedTop){top=savedTop;}
 }

@@ -100,3 +100,13 @@ Completed: developer confirmed all 27 JUnit tests and all Classic Mode manual ve
 
 ## Milestone 2 sign-off
 Developer confirmed all Classic Mode checks passed. Stable source is ready for local commit and merge; no remote operations performed by this update.
+
+## Milestone 3 — Special Abilities (candidate)
+- Implemented directional acceleration and swept underside collisions, platform face types, gravity energy/cooldown, bounded player snapshots, rewind with camera restoration, shadow playback and a clone-only trigger that enables an optional platform.
+- Integrated G/R/C controls, focus clear and pause handling, HUD indicators, and game-over rewind recovery.
+- Added 11 JUnit tests in AbilitySystemTest; total expected suite: 38 tests. Existing 27 tests preserved.
+- Actual preparation verification: all main sources compiled with Java 21, standalone smoke checks passed (including 50,000 randomized ticks, headless rendering and modified release binding). Full Java 25 Maven/JUnit and interactive testing pending; no Git operations performed here.
+- Future integration: dedicated adventure puzzle levels, gravity-specific level design, dynamic world rewind policy, difficulty balancing.
+
+## Milestone 3 sign-off
+Developer confirmed all 38 JUnit tests and all manual ability checks passed. Git finalization remains a local operation. Milestone 4 world-system implementation authorized.

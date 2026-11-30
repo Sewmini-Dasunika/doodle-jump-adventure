@@ -11,4 +11,6 @@ Before each task read `docs/PROJECT_CONTEXT.md`, `docs/PROGRESS.md`, `docs/DECIS
 - Compile and test changes; report actual results, including failures or unrun checks. Never remove tests to hide failures.
 - Update progress and decision records after approved work. Report changed files, implementation, tests, limitations and next task.
 
-Current authorization: Milestones 1 and 2 verified; developer authorized Milestone 3 ability implementation. Future milestones require explicit authorization. Do not automatically commit, merge or push.
+Current authorization: Milestones 1–3 verified; world systems batch authorized. Do not automatically commit, merge or push.
+
+Current batch: Milestone 3 verified; Milestone 4 next.
