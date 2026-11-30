@@ -139,3 +139,12 @@ Developer confirmed all 56 JUnit tests and manual campaign/adaptive difficulty c
 
 ## Milestone 6 sign-off
 Developer confirmed all 64 JUnit tests and manual database/analytics checks passed, including live MySQL synchronization, duplicate prevention and persistence. Local Git finalization remains to be performed. Milestone 7 custom level editor authorized.
+
+## Milestone 7 — Custom Level Editor candidate
+- Added immutable level objects, strict versioned JSON codec, Swing editor with placement/drag/delete/width/theme and playtest integration using existing engine.
+- Added 11 JUnit cases (expected total 75). Java 21 source compilation and 21 standalone checks passed, including a full scripted example route, JSON round-trip/invalid data, hazard collision, headless gameplay rendering and campaign isolation. Java 25 Maven/JUnit, interactive editor and live database regression checks pending.
+- No remote operations performed. Next: final visual polish and release after verification.
+
+
+## Milestone 7 sign-off
+Developer confirmed all 75 automated tests and manual Custom Level Editor/JSON checks passed. Git finalization is to be performed locally. Milestone 8 presentation and release candidate authorized.

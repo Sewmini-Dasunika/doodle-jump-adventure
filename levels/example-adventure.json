@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "My adventure",
+  "theme": "SKY",
+  "items": [
+    {"kind": "STATIC", "x": 180, "y": 690, "width": 100},
+    {"kind": "STATIC", "x": 220, "y": 605, "width": 100},
+    {"kind": "STATIC", "x": 180, "y": 520, "width": 100},
+    {"kind": "STATIC", "x": 220, "y": 435, "width": 100},
+    {"kind": "GEM", "x": 263, "y": 405, "width": 14},
+    {"kind": "STATIC", "x": 180, "y": 350, "width": 100},
+    {"kind": "STATIC", "x": 220, "y": 265, "width": 100},
+    {"kind": "GEM", "x": 263, "y": 235, "width": 14},
+    {"kind": "STATIC", "x": 180, "y": 180, "width": 100},
+    {"kind": "STATIC", "x": 220, "y": 95, "width": 100},
+    {"kind": "SPAWN", "x": 230, "y": 690, "width": 32},
+    {"kind": "GOAL", "x": 270, "y": 95, "width": 32},
+    {"kind": "MOVING", "x": 25, "y": 390, "width": 90},
+    {"kind": "FADING", "x": 350, "y": 280, "width": 90},
+    {"kind": "HAZARD", "x": 20, "y": 610, "width": 60}
+  ]
+}

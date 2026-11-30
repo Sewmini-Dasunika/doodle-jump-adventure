@@ -66,6 +66,17 @@ public final class Main {
             }
         });
 
+        var editor=new com.adventureplatformer.view.LevelEditorDialog();
+        gamePanel.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("pressed E"),"editor");
+        gamePanel.getActionMap().put("editor",new javax.swing.AbstractAction(){
+            @Override public void actionPerformed(java.awt.event.ActionEvent e){
+                if(!game.menu())return;
+                gameLoop.stop();inputState.clearHeldInputs();
+                try{var level=editor.show(frame);if(level!=null){game.startCustom(level);simulationState.restart();}}
+                finally{inputState.clearHeldInputs();gameLoop.start();gamePanel.requestFocusInWindow();gamePanel.repaint();}
+            }
+        });
+
         Rectangle maxBounds = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         Dimension frameSize = frame.getSize();
         reportDisplayFit(frameSize, gamePanel.getSize(), maxBounds);

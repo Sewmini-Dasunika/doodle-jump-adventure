@@ -58,3 +58,6 @@ AbilitySystem owns energy, cooldowns, gravity and bounded PlayerHistory; PlayerS
 
 ## Milestone 5 additions
 ClassicGame coordinates Mission, Gem, CampaignProgress and DifficultyManager. PlatformGenerator accepts a difficulty tier while retaining Reachability checks. ProgressStore handles versioned local file persistence outside the EDT; Main owns the single save worker. GamePanel reads mission and lock state and renders completion without mutations. UI world selection uses trySelectWorld; selectWorld remains an unrestricted setup method for engine tests.
+
+## Milestone 7 candidate — custom levels
+The `custom` package owns immutable `CustomLevel` and strict `LevelJson` codec; `view.LevelEditorDialog` owns mutable draft/UI. Main opens the editor on E from menu and stops the simulation timer while modal. A validated immutable snapshot is passed to `ClassicGame.startCustom`, which reuses movement/collisions/abilities, disables generation/pruning and excludes official session/progress writes. `GamePanel` renders hazards and goal.

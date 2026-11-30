@@ -124,3 +124,10 @@ Use a single local profile, local TSV history with UUIDs and optional MySQL mirr
 
 ## Milestone 6 sign-off
 Developer confirmed all 64 JUnit tests and manual database/analytics checks passed, including live MySQL synchronization, duplicate prevention and persistence. Local Git finalization remains to be performed. Milestone 7 custom level editor authorized.
+
+## Milestone 7 candidate decisions
+- Finite 480 x 1500 canvas, 200 objects maximum; version 1 integer-coordinate JSON, bounded strict parser, no extra dependencies. Spawn and goal anchored to static platform centers; ordinary downward landing on goal completes; gems optional. Theme is visual only, explicit rectangular hazards are lethal. Existing moving/fading platforms optional. Static route validation does not prove hazard avoidance or dynamic timing. Draft retained in memory; JSON required for persistence across restarts. Custom playtest excludes campaign/analytics updates and demo clone switch; G/R/C remain available. DB metadata and custom clone switch placement deferred.
+
+
+## Milestone 7 sign-off
+Developer confirmed all 75 automated tests and manual Custom Level Editor/JSON checks passed. Git finalization is to be performed locally. Milestone 8 presentation and release candidate authorized.
