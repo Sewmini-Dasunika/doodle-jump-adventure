@@ -10,11 +10,11 @@
     <packaging>jar</packaging>
 
     <name>Doodle Jump - Adventure Platformer</name>
-    <description>Single-player 2D vertical adventure platformer built in Java 21, Swing, and Java 2D.</description>
+    <description>Single-player 2D vertical adventure platformer built in Java 25, Swing, and Java 2D.</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
         <junit.jupiter.version>5.11.4</junit.jupiter.version>
     </properties>
 

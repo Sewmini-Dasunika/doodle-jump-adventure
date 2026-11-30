@@ -3,6 +3,7 @@ package com.adventureplatformer.app;
 import com.adventureplatformer.controller.InputBinder;
 import com.adventureplatformer.controller.InputState;
 import com.adventureplatformer.engine.SwingGameLoop;
+import com.adventureplatformer.engine.ClassicGame;
 import com.adventureplatformer.model.GameConfig;
 import com.adventureplatformer.model.SimulationState;
 import com.adventureplatformer.view.GamePanel;
@@ -30,10 +31,11 @@ public final class Main {
     private static void createAndShowUi() {
         SimulationState simulationState = new SimulationState();
         InputState inputState = new InputState();
-        GamePanel gamePanel = new GamePanel(simulationState, inputState);
+        ClassicGame game = new ClassicGame(System.nanoTime());
+        GamePanel gamePanel = new GamePanel(simulationState, game);
         InputBinder.bind(gamePanel, inputState);
 
-        SwingGameLoop gameLoop = new SwingGameLoop(simulationState, inputState, gamePanel);
+        SwingGameLoop gameLoop = new SwingGameLoop(simulationState, inputState, gamePanel, game);
 
         JFrame frame = new JFrame(GameConfig.WINDOW_TITLE);
         frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);

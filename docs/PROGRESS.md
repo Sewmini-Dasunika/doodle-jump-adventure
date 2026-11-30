@@ -13,7 +13,7 @@
 ## Milestone 1 — Application Foundation (Authorized 2026-11-30)
 - [x] Documentation baseline updated and committed on `main` (`3146428`)
 - [x] `feature/foundation` branch created
-- [x] Maven `pom.xml` (`com.adventureplatformer:doodle-jump-adventure:0.1.0-SNAPSHOT`, Java 21, JUnit 5)
+- [x] Maven `pom.xml` (`com.adventureplatformer:doodle-jump-adventure:0.1.0-SNAPSHOT`, initial Java 21 baseline later upgraded by the Java 25 runtime task, JUnit 5)
 - [x] Nine foundation classes implemented (`app`, `model`, `controller`, `engine`, `view`)
 - [x] JUnit 5 tests passing (`mvn clean test`) and executable JAR built (`mvn package`)
 - [x] Manual GUI verification by developer (2026-11-30)
@@ -25,3 +25,78 @@
 - 2026-11-30: Developer completed all 10 manual GUI checks (successful launch, window fits screen, tick count and elapsed time advance, individual and overlapping movement keys work, `Esc` pauses once with auto-repeat suppressed, `Esc` resumes without time jump, focus loss clears held inputs, clean exit). Final read-only code review completed with 0 Critical/High/Medium findings; 5 Low/Informational follow-ups logged (`TD-01`–`TD-05` in `DECISIONS.md`, with `TD-01` modifier-sensitive key release prioritized before Milestone 2 player movement). Latest verification: `mvn clean test` (15 passed, 0 failures, 0 errors, 0 skipped) and `mvn package` succeeded. Next: awaiting merge approval into `main` and authorization for Milestone 2 (starting with `TD-01` fix before player movement).
 
 For each task append date, task, files, actual build/test outcomes, unresolved issues and next task.
+
+## Milestone 2 — Classic Mode Core Gameplay
+
+Development environment: Visual Studio Code  
+Development branch: `feature/core-gameplay`
+
+### Development Checklist
+
+- [x] M2.1 — Correct modifier-sensitive keyboard input handling
+- [ ] M2.2 — Implement Player model
+- [ ] M2.3 — Implement Platform model
+- [ ] M2.4 — Implement player movement and gravity
+- [ ] M2.5 — Implement collision detection and automatic bouncing
+- [ ] M2.6 — Implement vertical camera scrolling
+- [ ] M2.7 — Implement basic platform generation
+- [ ] M2.8 — Implement scoring system
+- [ ] M2.9 — Implement game-over and restart functionality
+- [ ] M2.10 — Integrate gameplay rendering
+- [ ] M2.11 — Automated testing and gameplay balancing
+- [ ] M2.12 — Documentation and milestone release
+
+### M2.1 — Keyboard Input Correction
+
+Status: Completed
+
+Changes:
+- Corrected modifier-sensitive key release handling in `InputBinder.java`.
+- Registered release bindings for all 32 combinations of five keyboard modifiers.
+- Preserved existing movement activation and pause behaviour.
+- Added `InputBinderTest.java` with five regression tests.
+- Preserved the existing `InputState` implementation.
+
+Verification:
+- Automated unit tests: 20 passed, 0 failures, 0 errors, 0 skipped.
+- Maven package: BUILD SUCCESS.
+- All manual keyboard regression tests passed.
+- Overlapping movement keys verified.
+- Modified key release behaviour verified.
+- Pause, resume and focus-loss behaviour verified.
+
+Technical debt item `TD-01` resolved.
+
+Next task: M2.2 — Player Model.
+
+## Java Runtime Upgrade — Java 25 LTS (2026-11-30)
+
+Status: Completed
+
+Changes:
+- Raised the Maven compiler release and project description to Java 25.
+- Updated the active Java requirement in `AGENTS.md`, `README.md`, project context, and architecture documentation.
+- Recorded the runtime-target decision in `DECISIONS.md`; retained Java 21 as historical baseline context.
+- No dependencies, source APIs, or application architecture changed.
+
+Verification:
+- Baseline on JDK 21: `mvn clean compile test-compile -q` and `mvn clean test -q` succeeded; 20 tests passed, 0 failures, 0 errors, 0 skipped.
+- Target runtime: Eclipse Temurin `25.0.5.1+2`, Maven 3.10.0.
+- Target compile: `mvn clean test-compile -q` succeeded with Java 25.
+- Target regression tests: `mvn clean test -q` succeeded; 20 tests passed, 0 failures, 0 errors, 0 skipped.
+- `javap -verbose target/classes/com/adventureplatformer/app/Main.class` reported class-file major version 69 (Java 25).
+
+No commits or pushes were created, as required. Java 25 is installed locally, but the shell's default `java` remains Java 21; set `JAVA_HOME` to the Java 25 installation before running Maven in this environment.
+
+## Accelerated Classic Mode implementation (M2.2–M2.10)
+
+Completed: developer confirmed all 27 JUnit tests and all Classic Mode manual verification checks passed.
+- Added Player, Platform, PhysicsEngine, CollisionManager, Camera, PlatformGenerator and ClassicGame.
+- Integrated fixed-step simulation, automatic bounce, horizontal clamping, upward camera, height score, game over and Enter restart.
+- Added seven JUnit regression tests; existing tests retained.
+- Java 21 compatibility compilation and standalone headless smoke checks passed in the preparation environment; Java 25 Maven/JUnit execution and interactive testing must be confirmed on the developer's machine.
+- Java 25 migration was committed and pushed as 7ef12c1 (developer terminal evidence).
+- M2.11 prototype verification passed; additional balancing can continue during integration. M2.12 Git commit, merge, tag and push are pending until performed locally.
+
+## Milestone 2 sign-off
+Developer confirmed all Classic Mode checks passed. Stable source is ready for local commit and merge; no remote operations performed by this update.

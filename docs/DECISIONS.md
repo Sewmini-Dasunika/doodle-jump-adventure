@@ -1,7 +1,7 @@
 # Decision log
 ## Confirmed context
 - D001: Greenfield project. No existing Java Swing game; any earlier source-doc assumption of extending an existing game is superseded.
-- D002: Java 21, Swing/Java 2D, Maven, and JUnit 5. Local environment verified (JDK 21.0.12.1, Maven 3.10.0, Git 2.51.0).
+- D002: Initial baseline: Java 21, Swing/Java 2D, Maven, and JUnit 5. The Java baseline was upgraded to Java 25 by D018; the initial environment verification recorded JDK 21.0.12.1, Maven 3.10.0, and Git 2.51.0.
 - D003: Antigravity Request Review preset selected; no custom terminal allow rules observed.
 
 ## Approved baseline decisions (2026-11-30)
@@ -9,13 +9,14 @@
 - D005: Swing `Timer` on EDT using `System.nanoTime()` with a `1/60` s fixed simulation timestep (`60` UPS) and bounded catch-up capped at `3` simulation updates per callback.
 - D006: Placeholder rectangle graphics for prototype; original/licensed art later.
 - D007: Start with a single local player profile; defer authentication, MySQL/JDBC, and JSON dependencies until their respective milestones.
-- D011: Maven identity `com.adventureplatformer:doodle-jump-adventure:0.1.0-SNAPSHOT`, Java 21, UTF-8, `jar` packaging with main class `com.adventureplatformer.app.Main`.
+- D011: Initial Maven setup: `com.adventureplatformer:doodle-jump-adventure:0.1.0-SNAPSHOT`, Java 21, UTF-8, `jar` packaging with main class `com.adventureplatformer.app.Main`. Java target superseded by D018.
 - D012: Initial gameplay viewport `480 x 750` pixels (non-resizable initially), X-right / Y-down coordinate system, separated world and screen coordinates, horizontal boundary clamping initially, and vertical camera scrolling.
 - D013: Swing Key Bindings for keyboard input, clearing held input flags and pending pause requests on focus loss; swept vertical collision checks planned for platform landings; read-only `paintComponent`.
 - D014: Configurable preliminary physics values (`32 x 40` player, `260` px/s horizontal speed, `1500` px/s^2 gravity, `-650` px/s bounce velocity, `90 x 14` standard platform) subject to gameplay balancing in Milestone 2+.
 - D015: Gameplay mode roadmap: Classic Mode (initial core prototype), Adventure Mode (primary product), Custom Mode (later player-created levels).
 - D016: Local Git repository with `main` as the stable branch and `feature/foundation` for Milestone 1 work; `.gitignore` tracks `.env.example` exception; no remote or GitHub push until approved.
 - D017: Milestone 1 pinned Maven toolchain (`junit-jupiter:5.11.4`, `maven-clean-plugin:3.4.0`, `maven-resources-plugin:3.3.1`, `maven-compiler-plugin:3.13.0`, `maven-surefire-plugin:3.5.2`, `maven-jar-plugin:3.4.2`) and `FixedStepLoop` safety policy (ignore non-finite or `<= 0` elapsed deltas without altering valid fractional accumulator; reset accumulator on pause/resume). Approved 2026-11-30.
+- D018: Upgrade the project runtime/compiler target from Java 21 to Java 25 LTS. Keep Swing, Java 2D, Maven, JUnit 5, existing dependencies, and architecture unchanged. Set `maven.compiler.release` to 25 and align project guidance/documentation; verify with JDK 25 and regression tests. Approved by the explicit Java runtime upgrade request on 2026-11-30.
 
 ## Provisional decisions requiring future review
 - D008: Use PDF's 16-week schedule adapted to new development; blueprint supplies detail. Schedule not guaranteed.
@@ -33,3 +34,56 @@
 Game title for public release, display scaling/clipping mitigation if needed, physics tuning/balancing, Gravity Switch energy/cooldown, rewind world-state policy, account/login model if added later, campaign stage scope, JSON schema and parser dependency, final DB schema, asset licensing, and release packaging.
 
 Record future decisions with date, alternatives, rationale, consequences and approval status.
+
+### TD-01 — Modifier-Sensitive Keyboard Release Resolution
+
+**Status:** Resolved
+
+**Date:** 2026-11-30
+
+**Milestone:** M2.1 — Classic Mode Core Gameplay
+
+**Problem:**
+
+The original Swing Key Bindings matched exact keyboard modifier masks. Releasing a movement key while Shift, Ctrl, Alt or another modifier was held could cause the release event to be missed, leaving the movement state incorrectly active.
+
+**Decision:**
+
+Retain the existing Swing InputMap and ActionMap architecture and register key release bindings for every combination of the following keyboard modifiers:
+
+- Shift
+- Ctrl
+- Alt
+- Meta
+- AltGraph
+
+**Rationale:**
+
+This approach resolves the stuck-input issue without introducing global keyboard listeners, additional dependencies or major architectural changes.
+
+Normal key press bindings remain unchanged to avoid unintentionally activating movement during keyboard shortcuts.
+
+**Implementation:**
+
+- Modified `InputBinder.java`.
+- Added `InputBinderTest.java`.
+- Preserved the existing `InputState.java` implementation.
+
+**Verification:**
+
+- Regression tests cover modified key releases, overlapping movement inputs and Escape key reactivation.
+- All manual keyboard regression tests passed.
+
+**Consequences:**
+
+- Improved reliability of player movement input.
+- Existing application architecture preserved.
+- Future gameplay abilities can follow the same input-binding strategy where appropriate.
+
+### Classic Mode candidate decisions
+- Retain fixed 60 UPS and existing baseline physics values.
+- Standard platforms are one-way; swept feet crossing selects the first landing surface.
+- Seeded baseline generation uses 65–95 px vertical and at most 75 px horizontal gaps; this is conservative geometry, not a full adventure reachability validator.
+- Camera moves upward only; score is maximum height in pixels above spawn. Enter restarts the same seeded layout after game over.
+- Placeholder Java2D graphics; no new runtime dependencies.
+- Final gameplay balancing and approval remain pending.

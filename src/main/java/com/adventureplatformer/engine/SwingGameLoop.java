@@ -20,13 +20,15 @@ public final class SwingGameLoop {
     private final SimulationState state;
     private final InputState inputState;
     private final GamePanel panel;
+    private final ClassicGame game;
     private final Timer timer;
     private long lastNanos;
 
-    public SwingGameLoop(SimulationState state, InputState inputState, GamePanel panel) {
+    public SwingGameLoop(SimulationState state, InputState inputState, GamePanel panel, ClassicGame game) {
         this.state = Objects.requireNonNull(state, "state must not be null");
         this.inputState = Objects.requireNonNull(inputState, "inputState must not be null");
         this.panel = Objects.requireNonNull(panel, "panel must not be null");
+        this.game = Objects.requireNonNull(game);
         this.fixedStepLoop = new FixedStepLoop(
                 GameConfig.FIXED_DT_SECONDS,
                 GameConfig.MAX_CATCHUP_UPDATES);
@@ -61,6 +63,10 @@ public final class SwingGameLoop {
 
     private void onTimerTick(ActionEvent event) {
         long nowNanos = System.nanoTime();
+        if(inputState.consumeRestartRequest() && game.gameOver()) {
+            game.restart(); state.restart(); inputState.clearHeldInputs();
+            fixedStepLoop.resetAccumulator(); lastNanos=nowNanos; panel.repaint(); return;
+        }
         boolean wasPaused = state.getMode() != GameModeState.RUNNING;
 
         if (inputState.consumePauseRequest()) {
@@ -75,7 +81,12 @@ public final class SwingGameLoop {
         } else {
             double frameDeltaSeconds = (nowNanos - lastNanos) / NANOS_PER_SECOND;
             lastNanos = nowNanos;
-            fixedStepLoop.stepFrame(frameDeltaSeconds, false, state::advanceTick);
+            fixedStepLoop.stepFrame(frameDeltaSeconds, false, dt -> {
+                if(state.getMode()!=GameModeState.RUNNING)return;
+                int direction=(inputState.isRightHeld()?1:0)-(inputState.isLeftHeld()?1:0);
+                game.step(direction,dt);state.advanceTick(dt);
+                if(game.gameOver())state.endGame();
+            });
         }
 
         panel.repaint();
